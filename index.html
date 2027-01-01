@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MkDk-Projekts</title>
+  <link rel="icon" href="assets/nord-gegen-sued.ico" />
+  <style>
+    :root {
+      --ink: #f4efe6;
+      --muted: #cbbba6;
+      --panel: #1b140f;
+      --edge: #8a5a32;
+      --wood: #6b3f22;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      color: var(--ink);
+      font-family: Georgia, "Palatino Linotype", Palatino, serif;
+      background: #120d0a;
+    }
+    nav {
+      background: var(--panel);
+      border-right: 3px solid var(--edge);
+      padding: 20px 14px;
+    }
+    nav h1 {
+      margin: 0 0 18px;
+      font-size: 1.35rem;
+    }
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 10px;
+      padding: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid #3a2a1d;
+      border-radius: 8px;
+      background: #241910;
+    }
+    nav a:hover, nav a.active { border-color: var(--edge); background: #322216; }
+    nav img { width: 34px; height: 34px; border-radius: 50%; }
+    main { min-width: 0; }
+    .home {
+      padding: 36px 32px;
+    }
+    .home h2 { margin-top: 0; font-size: 2.2rem; }
+    .home p { max-width: 42rem; color: var(--muted); line-height: 1.5; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .card {
+      display: block;
+      padding: 18px;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid #3a2a1d;
+      border-radius: 10px;
+      background: #1d1510;
+    }
+    .card strong { display: block; margin-bottom: 8px; font-size: 1.15rem; }
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100vh;
+      border: 0;
+      background: #6b3f22;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <nav aria-label="MkDk-Projekts">
+    <h1>MkDk-Projekts</h1>
+    <a href="./" id="nav-home">Hauptseite</a>
+    <a href="#test-nvs" id="nav-test" data-open="test-nvs">
+      <img src="assets/nord-gegen-sued-preview.png" alt="" />
+      <span>Test-NvS</span>
+    </a>
+    <a href="#nvs-regeln" id="nav-regeln" data-open="nvs-regeln">
+      <img src="assets/nord-gegen-sued-preview.png" alt="" />
+      <span>NvS Regeln</span>
+    </a>
+  </nav>
+  <main>
+    <section class="home" id="home">
+      <h2>MkDk-Projekts</h2>
+      <p>Hier liegt die Testversion von Nord vs Süd und die aktuellen Spielregeln.</p>
+      <div class="cards">
+        <a class="card" href="#test-nvs">
+          <strong>Test-NvS</strong>
+          Testversion starten.
+        </a>
+        <a class="card" href="#nvs-regeln">
+          <strong>NvS Regeln</strong>
+          Aktuelle Spielregeln öffnen.
+        </a>
+      </div>
+    </section>
+    <iframe class="hidden" id="stage" title="MkDk-Projekts"></iframe>
+  </main>
+  <script>
+    const pages = {
+      "test-nvs": { src: "test-nvs/startseite/index.html", title: "Test-NvS" },
+      "nvs-regeln": { src: "nvs-regeln/index.html", title: "NvS Regeln" }
+    };
+    const home = document.getElementById("home");
+    const stage = document.getElementById("stage");
+    function show() {
+      const key = (location.hash || "").replace("#", "");
+      const page = pages[key];
+      document.getElementById("nav-home").classList.toggle("active", !page);
+      document.getElementById("nav-test").classList.toggle("active", key === "test-nvs");
+      document.getElementById("nav-regeln").classList.toggle("active", key === "nvs-regeln");
+      if (!page) {
+        home.classList.remove("hidden");
+        stage.classList.add("hidden");
+        stage.removeAttribute("src");
+        document.title = "MkDk-Projekts";
+        return;
+      }
+      home.classList.add("hidden");
+      stage.classList.remove("hidden");
+      stage.title = page.title;
+      stage.src = page.src;
+      document.title = page.title;
+    }
+    window.addEventListener("hashchange", show);
+    show();
+  </script>
+</body>
+</html>

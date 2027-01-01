@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nord vs Süd</title>
+  <style>
+    :root {
+      --ink: #2a160c;
+      --paper: #f4e6cc;
+      --edge: #2b180d;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      color: var(--ink);
+      font-family: Georgia, "Palatino Linotype", Palatino, serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      grid-template-rows: auto 1fr;
+      background-color: #6b3f22;
+      background-image:
+        radial-gradient(ellipse 18px 10px at 12% 18%, rgba(62, 32, 14, 0.55), transparent 70%),
+        radial-gradient(ellipse 22px 12px at 78% 34%, rgba(48, 24, 10, 0.5), transparent 72%),
+        radial-gradient(ellipse 16px 9px at 42% 72%, rgba(70, 36, 16, 0.45), transparent 70%),
+        radial-gradient(ellipse 20px 11px at 88% 82%, rgba(40, 20, 8, 0.5), transparent 70%),
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 214, 160, 0.07) 0 1px,
+          transparent 1px 7px,
+          rgba(70, 36, 16, 0.12) 7px 8px,
+          transparent 8px 15px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          #7a4a28 0 54px,
+          #5a341c 54px 57px,
+          #8d5730 57px 112px,
+          #4e2c16 112px 115px,
+          #6f4324 115px 168px,
+          #5c381c 168px 171px
+        );
+    }
+
+    .topbar {
+      position: relative;
+      grid-column: 2;
+      min-height: 110px;
+      padding: 22px 28px 8px;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: 64px;
+      letter-spacing: 2px;
+      color: #f7ead2;
+      text-shadow: 0 3px 0 #3a2010, 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .login-open {
+      position: absolute;
+      top: 22px;
+      right: 28px;
+    }
+
+    .layout {
+      grid-column: 2;
+      padding: 12px 28px 32px;
+      min-height: 0;
+    }
+
+    .stage {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .nav {
+      grid-column: 1;
+      grid-row: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      min-height: 100vh;
+      background: rgba(42, 22, 12, 0.42);
+      border: 3px solid #2b180d;
+      border-left: 0;
+      border-top: 0;
+      border-bottom: 0;
+      box-shadow: inset 0 0 0 1px rgba(244, 230, 204, 0.25);
+    }
+
+    .window {
+      position: relative;
+      width: min(640px, 100%);
+      background:
+        linear-gradient(180deg, rgba(255, 246, 226, 0.94), rgba(232, 208, 168, 0.95));
+      border: 4px solid var(--edge);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38), inset 0 0 0 2px #c9a15b;
+      padding: 36px 30px 24px;
+      max-height: calc(100vh - 150px);
+      overflow: auto;
+    }
+
+    .window h2 {
+      margin: 0 28px 12px;
+      text-align: center;
+    }
+
+    .window-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+      min-width: 0;
+      padding: 0;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .hidden { display: none; }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--edge);
+      background: #fffaf0;
+      font: inherit;
+    }
+
+    button {
+      padding: 12px 14px;
+      border: 3px solid var(--edge);
+      background: linear-gradient(#e7c98a, #7a5724);
+      color: var(--ink);
+      font: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .nav button, .login-open { width: 100%; }
+    .login-open { width: auto; min-width: 120px; }
+    .nav-quit { margin-top: auto; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      justify-content: center;
+    }
+
+    .note, .rules, .hint { line-height: 1.45; }
+
+    .match, .stat {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      background: rgba(255, 250, 240, 0.82);
+      border: 2px solid var(--edge);
+    }
+
+    .time-presets {
+      display: grid;
+      gap: 8px;
+    }
+
+    .time-presets button.active {
+      outline: 3px solid #f0c14b;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <button type="button" id="open-lobby">Lobby</button>
+    <button type="button" id="open-rules">NvS Regeln</button>
+    <button type="button" id="open-stats">Statistiken</button>
+    <button type="button" data-placeholder="Platzhalter 1">Platzhalter 1</button>
+    <button type="button" data-placeholder="Platzhalter 2">Platzhalter 2</button>
+    <button type="button" data-placeholder="Platzhalter 3">Platzhalter 3</button>
+    <button type="button" class="nav-quit" id="quit-app">Beenden</button>
+  </nav>
+
+  <header class="topbar">
+    <h1>Nord vs Süd</h1>
+    <button class="login-open" type="button" id="open-login">Login</button>
+  </header>
+
+  <div class="layout">
+    <section class="stage">
+      <article id="login" class="window hidden">
+        <button class="window-close" type="button" data-close aria-label="Schließen">×</button>
+        <h2>Login</h2>
+        <p class="hint">Dieses Fenster ist für den späteren Login vorbereitet.</p>
+        <form id="login-form">
+          <label for="name">Name</label>
+          <input id="name" autocomplete="username" placeholder="Spielername" />
+          <label for="password">Passwort</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Passwort" />
+          <p id="login-note" class="note hidden">Login ist vorerst nur provisorisch und speichert nichts.</p>
+          <div class="actions">
+            <button type="submit">Anmelden</button>
+            <button type="button" data-close>Schließen</button>
+          </div>
+        </form>
+      </article>
+
+      <article id="rules" class="window hidden">
+        <button class="window-close" type="button" data-close aria-label="Schließen">×</button>
+        <h2>NvS Regeln</h2>
+        <p class="hint"><a href="../../nvs-regeln/index.html">NvS Regeln</a></p>
+        <p class="rules">Nord und Süd greifen abwechselnd an. Ein Match besteht aus einmal Angreifen und einmal Verteidigen, also aus zwei Runden. Die zuerst angreifende Partei wird zufällig gewählt. Beide Parteien erhalten dazu eine Meldung. Nach dem Rundenwechsel erhalten beide Parteien eine Meldung, welche Partei jetzt angreift und welche verteidigt. Über jedem Spielfeld steht neben dem Schriftzug der Partei, ob sie Angreifer oder Verteidiger ist. Der Host stellt vor dem Erstellen die Setzzeit und die eigene Partei ein. In der Lobby stehen die Setzzeiten Schnell = 1 Minute, Standard = 2 Minuten und Geraume Zeit = 3 Minuten 30 Sekunden. Eine eigene Zeit bleibt möglich, jedoch nicht kürzer als 30 Sekunden und nicht länger als 5 Minuten. In der Menüleiste des Spiels wird nur die vom Host eingestellte oder ausgewählte Setzzeit angezeigt. Nur in der ersten Testversion werden dort alle Setzzeiten angezeigt. Das eigene Spielfeld liegt immer links, der Gegner immer rechts. In der Grundeinstellung stehen die eigenen Kacheln links vom Spielfeld, von oben nach unten mittig. Die Ansicht vom Gegner ist rechts ausgerichtet. Die Kacheln werden per Drag and Drop verschoben und müssen verbunden bleiben. Eine Option wird gewählt, gesetzt und danach neu gewählt. Mit Rechtsklick lässt sich eine gesetzte Option entfernen oder versetzen. Neben jeder Option stehen Angriff, Verteidigung und die verfügbare Anzahl. Auf der Kachel stehen unten links der Angriffswert in Rot und der Verteidigungswert in Grün. Diese Werte sind doppelt so groß. Eine Angriffsoption trägt ein kleines rotes A, eine Verteidigungsoption ein kleines grünes V. Sind beide Attribute vorhanden, stehen beide Kennzeichen auf der Kachel. In der Testversion sind von jeder Optionsart höchstens 10 Stück verfügbar. Beide Parteien müssen zuerst die Setzzeit starten. Erst danach dürfen beide ihre Optionen auf den verfügbaren Kacheln positionieren. Startet keine Partei die Setzzeit innerhalb von 3 Minuten, erscheint ein Fenster: die Setzzeit wurde innerhalb der Frist von beiden Parteien nicht gestartet, das Match ist beendet, es gibt keine Punkte, beide kehren in die Lobby zurück. Startet nur eine Partei die Setzzeit, hat der Gegner 1 Minute, um ebenfalls zu starten. Tut er das nicht, erscheint das Fenster Gegner hat Setzzeit nicht gestartet, du bekommst drei Punkte. Die Partei, die gestartet hat, bekommt 3 Punkte. Die andere Partei erhält den Hinweis, dass sie die Setzzeit innerhalb der Frist nicht gestartet hat und das Spiel verloren hat. Beide setzen ihre Optionen und können früher bestätigen. Die Setzzeit kann in derselben Runde nur einmal gestartet werden. Nach der Setzzeit hat der Angreifer 1 Minute, um den Angriff zu setzen. Der Angreifer darf mit seinen gesetzten Angriffsoptionen auch nur eine Kachel des Gegners angreifen, um die Option des Gegners eher vernichten zu können. Mehrere Optionen auf eine Kachel zu setzen bleibt unmöglich. Eine Angriffsoption färbt die Gegnerkachel einfarbig, zwei zweifarbig, drei dreifarbig. Bei mehr als drei Angriffsoptionen auf derselben Gegnerkachel steht die Anzahl auf der Kachel. Während der ganzen Angriffsetzphase leuchtet der Button Angriff grün, weil der Angriff jederzeit ausgeführt werden darf. Bei einer Restzeit von 10 Sekunden erscheint im Fenster Angriff setzen der Countdown mit dem Hinweis du hast noch 10 sek. Der Button Angriff steht immer links unter dem eigenen Spielfeld. Er ist halb so groß und hat die Form eines Oktagons. Die Umrandung sieht wie ein Holzhandlauf aus. Solange der Angriff nicht gestartet werden kann bzw. darf, hat der Button die Farbe Rosso Corsa. Nach dem Start des Angriffs werden alle Kacheln sichtbar. Nach weiteren 5 Sekunden zeigen die Kacheln, ob der Gegner dort angegriffen hat. Danach öffnet sich ein Ergebnisfenster mit Schaden, getroffenen Optionen und Punkten. Der Verteidiger erhält 2 Punkte nur dann, wenn eine Option verteidigt hat und in der Runde nicht zerstört wird. Das Ergebnis bleibt höchstens 2 Minuten sichtbar und kann quittiert werden. Haben beide quittiert, folgt ein Fenster zur nächsten Runde oder zum Beenden der Begegnung. Dieser Schritt hat ebenfalls höchstens 2 Minuten. Wenn das Match zu Ende ist, öffnet sich ein Fenster mit dem Hinweis, dass das Match beendet ist, dem Endergebnis und dem Weg zurück zur Lobby. Die Werte der Optionen werden angepasst und bleiben sichtbar, bis die nächste Runde startet. Die erzielten Punkte stehen über den beiden Spielfeldern nahe der Mittellinie in je einem Fenster mit Oktagonform. Danach wechseln die Seiten.</p>
+        <div class="actions">
+          <button type="button" data-close>Zurück</button>
+        </div>
+      </article>
+
+      <article id="stats" class="window hidden">
+        <button class="window-close" type="button" data-close aria-label="Schließen">×</button>
+        <h2>Statistiken</h2>
+        <div class="stat"><span>Verdiente Punkte</span><strong>0</strong></div>
+        <div class="stat"><span>Abschüsse</span><strong>0</strong></div>
+        <div class="stat"><span>Zerstörungen beim Gegner</span><strong>0</strong></div>
+        <div class="stat"><span>Eigene Verluste</span><strong>0</strong></div>
+        <div class="stat"><span>Gewonnen</span><strong>0</strong></div>
+        <div class="stat"><span>Verloren</span><strong>0</strong></div>
+        <div class="actions">
+          <button type="button" data-close>Zurück</button>
+        </div>
+      </article>
+
+      <article id="placeholder" class="window hidden">
+        <button class="window-close" type="button" data-close aria-label="Schließen">×</button>
+        <h2 id="placeholder-title">Platzhalter</h2>
+        <p class="hint">Dieser Bereich ist noch ohne Funktion.</p>
+        <div class="actions">
+          <button type="button" data-close>Zurück</button>
+        </div>
+      </article>
+
+      <article id="lobby" class="window hidden">
+        <button class="window-close" type="button" data-close aria-label="Schließen">×</button>
+        <h2>Lobby</h2>
+        <p class="hint">Spieler bieten hier Matches an. Der Host stellt zuerst die Setzzeit und die eigene Partei ein. Der Gegner muss den Beitritt bestätigen.</p>
+        <div id="offers"></div>
+        <label>Setzzeit</label>
+        <div class="time-presets" id="time-presets">
+          <button type="button" data-time="60">Schnell = 1 Minute</button>
+          <button type="button" data-time="120">Standard = 2 Minuten</button>
+          <button type="button" data-time="210">Geraume Zeit = 3 Minuten 30 Sekunden</button>
+        </div>
+        <label for="set-time">Eigene Zeit in Sekunden, 30 bis 300</label>
+        <input id="set-time" type="number" min="30" max="300" value="120" />
+        <label for="host-side">Partei</label>
+        <select id="host-side">
+          <option value="Nord">Nord</option>
+          <option value="Süd">Süd</option>
+        </select>
+        <label for="match-type">Match erstellen</label>
+        <select id="match-type">
+          <option value="Solo Match">Solo Match</option>
+          <option value="Drei Match">Drei Match</option>
+          <option value="Fünfer Match">Fünfer Match</option>
+          <option value="Frei einstellbar">Frei einstellbar</option>
+        </select>
+        <div class="actions">
+          <button type="button" id="create-match">Match erstellen</button>
+          <button type="button" data-close>Zurück zum Hauptmenü</button>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    const windows = {
+      login: document.getElementById("login"),
+      rules: document.getElementById("rules"),
+      stats: document.getElementById("stats"),
+      lobby: document.getElementById("lobby"),
+      placeholder: document.getElementById("placeholder")
+    };
+    const offers = document.getElementById("offers");
+    const listed = [
+      { host: "Spieler 1", kind: "Solo Match", time: 60, side: "Nord" },
+      { host: "Spieler 2", kind: "Drei Match", time: 210, side: "Süd" }
+    ];
+
+    function hideAll() {
+      Object.values(windows).forEach((panel) => panel.classList.add("hidden"));
+    }
+
+    function show(name) {
+      hideAll();
+      windows[name].classList.remove("hidden");
+    }
+
+    function clampSetTime(value) {
+      let seconds = Number(value);
+      if (!Number.isFinite(seconds)) seconds = 120;
+      return Math.min(300, Math.max(30, Math.round(seconds)));
+    }
+
+    function formatSetTime(seconds) {
+      if (seconds === 60) return "Schnell, 1 Minute";
+      if (seconds === 120) return "Standard, 2 Minuten";
+      if (seconds === 210) return "Geraume Zeit, 3 Minuten 30 Sekunden";
+      const minutes = Math.floor(seconds / 60);
+      const rest = seconds % 60;
+      if (minutes === 0) return seconds + " Sekunden";
+      if (rest === 0) return minutes + (minutes === 1 ? " Minute" : " Minuten");
+      return minutes + (minutes === 1 ? " Minute " : " Minuten ") + rest + " Sekunden";
+    }
+
+    function syncPresetButtons() {
+      const seconds = clampSetTime(document.getElementById("set-time").value);
+      document.querySelectorAll("#time-presets button").forEach((button) => {
+        button.classList.toggle("active", Number(button.dataset.time) === seconds);
+      });
+    }
+
+    function renderOffers() {
+      offers.replaceChildren();
+      listed.forEach((offer) => {
+        const row = document.createElement("div");
+        row.className = "match";
+        const text = document.createElement("span");
+        text.textContent = offer.host + " bietet an: " + offer.kind + ", " + formatSetTime(offer.time) + ", Partei " + offer.side;
+        const join = document.createElement("button");
+        join.type = "button";
+        join.textContent = "Beitreten";
+        join.addEventListener("click", () => {
+          sessionStorage.setItem("ngs-host-time", String(offer.time));
+          join.textContent = "Beitritt bestätigt";
+          join.disabled = true;
+        });
+        row.append(text, join);
+        offers.append(row);
+      });
+    }
+
+    document.getElementById("quit-app").addEventListener("click", () => {
+      fetch("/quit", { method: "POST" }).catch(() => {});
+      window.close();
+      document.body.innerHTML = "<p style=\"padding:24px;font:24px Georgia,serif;\">Nord vs Süd ist beendet.</p>";
+    });
+    document.getElementById("open-login").addEventListener("click", () => show("login"));
+    document.getElementById("open-lobby").addEventListener("click", () => show("lobby"));
+    document.getElementById("open-rules").addEventListener("click", () => show("rules"));
+    document.getElementById("open-stats").addEventListener("click", () => show("stats"));
+    document.querySelectorAll("[data-placeholder]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById("placeholder-title").textContent = button.dataset.placeholder;
+        show("placeholder");
+      });
+    });
+    document.querySelectorAll("[data-close]").forEach((button) => {
+      button.addEventListener("click", hideAll);
+    });
+    document.getElementById("login-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.getElementById("login-note").classList.remove("hidden");
+    });
+    document.querySelectorAll("#time-presets button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById("set-time").value = button.dataset.time;
+        syncPresetButtons();
+      });
+    });
+    document.getElementById("set-time").addEventListener("change", () => {
+      const input = document.getElementById("set-time");
+      input.value = String(clampSetTime(input.value));
+      syncPresetButtons();
+    });
+    document.getElementById("create-match").addEventListener("click", () => {
+      const kind = document.getElementById("match-type").value;
+      const input = document.getElementById("set-time");
+      const time = clampSetTime(input.value);
+      input.value = String(time);
+      const side = document.getElementById("host-side").value;
+      sessionStorage.setItem("ngs-host-time", String(time));
+      listed.unshift({ host: "Du", kind, time, side });
+      syncPresetButtons();
+      renderOffers();
+    });
+
+    renderOffers();
+    syncPresetButtons();
+    if (new URLSearchParams(window.location.search).get("lobby") === "1") {
+      show("lobby");
+    }
+  </script>
+</body>
+</html>

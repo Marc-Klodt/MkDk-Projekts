@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nord gegen Süd – Spielfeld</title>
+  <style>
+    :root {
+      --blue: #9fd4f2;
+      --red: #f3b0b0;
+      --edge: #1a1a1a;
+      --ink: #1c140e;
+      --alert: #7a1212;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: Georgia, "Palatino Linotype", Palatino, serif;
+      color: var(--ink);
+      background: #efe6d6;
+    }
+
+    body {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      min-height: 100vh;
+    }
+
+    .menu {
+      background: #3b2414;
+      color: #f6ead4;
+      padding: 16px;
+      overflow: auto;
+      border-right: 3px solid #1a1a1a;
+    }
+
+    h1, h2 { margin: 0 0 10px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 16px; margin-top: 16px; }
+
+    .menu button, .menu select, .menu input {
+      width: 100%;
+      margin: 4px 0;
+      padding: 8px;
+      font: inherit;
+      border: 2px solid #1a1a1a;
+      background: #f3e2c4;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .menu button.active { outline: 3px solid #f0c14b; }
+
+    .option-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      gap: 4px;
+      align-items: center;
+      margin: 4px 0;
+    }
+
+    .option-row button {
+      margin: 0;
+    }
+
+    .option-row button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .option-count,
+    .option-attack,
+    .option-defense {
+      min-width: 2.2em;
+      padding: 8px 4px;
+      text-align: center;
+      background: #f3e2c4;
+      color: var(--ink);
+      border: 2px solid #1a1a1a;
+      font-size: 14px;
+    }
+
+    .option-attack { color: #b00000; font-weight: bold; }
+    .option-defense { color: #1b7a1b; font-weight: bold; }
+
+    .tile.moving {
+      outline: 3px solid #f0c14b;
+      outline-offset: 1px;
+    }
+
+    .option-menu {
+      position: fixed;
+      z-index: 40;
+      min-width: 140px;
+      padding: 6px;
+      background: #3b2414;
+      border: 2px solid #1a1a1a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .option-menu.hidden { display: none; }
+
+    .option-menu button {
+      width: 100%;
+      margin: 3px 0;
+      padding: 8px;
+      font: inherit;
+      border: 2px solid #1a1a1a;
+      background: #f3e2c4;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .colors { display: flex; gap: 8px; margin: 8px 0 12px; }
+    .swatch {
+      width: 36px;
+      height: 36px;
+      border: 3px solid #1a1a1a;
+      cursor: pointer;
+    }
+
+    .board-wrap {
+      padding: 16px;
+      overflow: auto;
+    }
+
+    .status {
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    .arena {
+      display: grid;
+      grid-template-columns: 1fr 8px 1fr;
+      gap: 0;
+      align-items: start;
+      min-height: 70vh;
+    }
+
+    .side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .side-head {
+      width: 20cm;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 2.2cm;
+    }
+
+    .side h2 { text-align: center; margin: 0; }
+
+    .side-title {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .side-role {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .side-left .side-head .side-title { grid-column: 1; justify-self: start; }
+    .side-left .points-wrap { grid-column: 3; justify-self: end; }
+    .side-right .points-wrap { grid-column: 1; justify-self: start; }
+    .side-right .side-head .side-title { grid-column: 3; justify-self: end; }
+
+    .points-wrap {
+      padding: 2px;
+      background: #2b180d;
+      clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    }
+
+    .points-octagon {
+      width: 2.2cm;
+      height: 1.8cm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f3e2c4;
+      color: var(--ink);
+      clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    }
+
+    .points-octagon span {
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    .points-octagon strong {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(10, 2cm);
+      grid-template-rows: repeat(8, 2cm);
+      width: max-content;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #111;
+    }
+
+    .cell {
+      width: 2cm;
+      height: 2cm;
+      border-right: 1px solid #111;
+      border-bottom: 1px solid #111;
+      background: #fff;
+      position: relative;
+    }
+
+    .tile {
+      position: absolute;
+      inset: 2px;
+      border: 3px solid var(--edge);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.1;
+      cursor: grab;
+      padding: 2px;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .tile-name {
+      display: block;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .tile-marks {
+      position: absolute;
+      top: 1px;
+      right: 2px;
+      display: flex;
+      gap: 2px;
+      line-height: 1;
+    }
+
+    .mark-a,
+    .mark-v {
+      font-size: 10px;
+      font-weight: bold;
+      text-shadow: 0 0 2px #fff, 0 0 2px #fff;
+    }
+
+    .mark-a { color: #c40000; }
+    .mark-v { color: #148014; }
+
+    .tile-values {
+      position: absolute;
+      left: 3px;
+      bottom: 2px;
+      display: flex;
+      gap: 4px;
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .tile-attack { color: #c40000; }
+    .tile-defense { color: #148014; }
+
+    .tile.targeted {
+      outline: 3px solid #2b180d;
+      outline-offset: 1px;
+    }
+
+    .target-stripes {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .target-stripes span {
+      flex: 1;
+      opacity: 0.55;
+    }
+
+    .target-1 span:nth-child(1) { background: #c40000; }
+    .target-2 span:nth-child(1) { background: #c40000; }
+    .target-2 span:nth-child(2) { background: #0050c8; }
+    .target-3 span:nth-child(1) { background: #c40000; }
+    .target-3 span:nth-child(2) { background: #0050c8; }
+    .target-3 span:nth-child(3) { background: #d4a000; }
+
+    .attack-count {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      font-size: 22px;
+      font-weight: bold;
+      color: #111;
+      text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+      pointer-events: none;
+    }
+
+    .tile.struck::after {
+      content: "⚔";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 16px;
+    }
+
+    .tile.hit-mark::before,
+    .tile.miss-mark::before {
+      position: absolute;
+      left: 2px;
+      top: 1px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .tile.hit-mark::before { content: "✓"; color: #148014; }
+    .tile.miss-mark::before { content: "×"; color: #c40000; }
+
+    .tile.dragging { opacity: 0.45; cursor: grabbing; }
+
+    .tile-ghost {
+      position: fixed;
+      z-index: 30;
+      pointer-events: none;
+      opacity: 0.9;
+      cursor: grabbing;
+    }
+
+    .tile.disconnected {
+      animation: blink-disconnect 0.7s infinite;
+    }
+
+    @keyframes blink-disconnect {
+      0%, 100% { background: var(--alert); color: #fff; }
+      50% { filter: brightness(1.15); }
+    }
+
+    .divider {
+      background: #111;
+      min-height: 100%;
+    }
+
+    .hint { font-size: 13px; opacity: 0.9; }
+
+    .connect-warning {
+      width: 10cm;
+      margin: 6px auto 0;
+      padding: 5px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: #fff;
+      background: #7a1212;
+      border: 2px solid #2b180d;
+    }
+
+    .connect-warning.hidden { display: none; }
+
+    .own-actions {
+      width: 20cm;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .attack-handrail {
+      margin-top: 8px;
+      padding: 3px;
+      background:
+        linear-gradient(180deg, rgba(255, 228, 180, 0.35), transparent 40%, rgba(32, 14, 6, 0.45)),
+        repeating-linear-gradient(
+          92deg,
+          #6a3c1c 0 2px,
+          #4e2a12 2px 4px,
+          #7a4822 4px 7px,
+          #3e220e 7px 9px
+        );
+      clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    }
+
+    .attack-btn-wrap {
+      padding: 8px;
+      background-color: #8a5428;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(255, 236, 196, 0.62) 0%,
+          rgba(255, 214, 160, 0.18) 16%,
+          transparent 36%,
+          transparent 64%,
+          rgba(48, 22, 8, 0.28) 82%,
+          rgba(28, 12, 6, 0.5) 100%
+        ),
+        repeating-linear-gradient(
+          96deg,
+          #9c6432 0 3px,
+          #7a4a22 3px 5px,
+          #b47a3c 5px 8px,
+          #6e401c 8px 10px,
+          #a56c36 10px 14px
+        );
+      clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    }
+
+    .attack-btn {
+      width: 4cm;
+      height: 1.8cm;
+      padding: 0;
+      font: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      border: 0;
+      background: #d40000;
+      color: #fff;
+      cursor: pointer;
+      clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+    }
+
+    .attack-btn.ready {
+      background: #1b7a1b;
+      color: #fff;
+    }
+
+    .attack-set-window {
+      width: 5.6cm;
+      margin-top: 6px;
+      padding: 6px 8px;
+      text-align: center;
+      background: #f3e2c4;
+      border: 2px solid #2b180d;
+    }
+
+    .attack-set-window p { margin: 0; }
+
+    .attack-set-countdown {
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .game-window {
+      position: fixed;
+      z-index: 50;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(520px, calc(100vw - 32px));
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      padding: 16px 18px;
+      background: #f3e2c4;
+      border: 3px solid #2b180d;
+      color: var(--ink);
+    }
+
+    .game-window.hidden { display: none; }
+
+    .hidden { display: none; }
+
+    .game-window h2 { margin-top: 0; }
+
+    .game-window ul {
+      margin: 8px 0 12px;
+      padding-left: 18px;
+    }
+
+    .game-window button {
+      width: 100%;
+      margin: 4px 0;
+      padding: 8px;
+      font: inherit;
+      border: 2px solid #1a1a1a;
+      background: #efe0c0;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .game-window button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+  </style>
+</head>
+<body>
+  <aside class="menu">
+    <button type="button" id="menu-lobby">Lobby</button>
+    <button type="button" id="menu-abort">Abbruch</button>
+    <h1>Spielfeld</h1>
+    <p class="hint">Kacheln per Drag and Drop verschieben. In der Grundeinstellung stehen die eigenen Kacheln links, von oben nach unten mittig. Die Gegnerkacheln stehen rechts. Option wählen, dann eigene Kachel. Nach dem Setzen die Option neu wählen. Rechtsklick entfernt oder versetzt eine gesetzte Option. Unverbundene Kacheln blinken dunkelrot.</p>
+
+    <h2>Setzzeit</h2>
+    <p class="hint hidden" id="host-time">Standard, 2 Minuten</p>
+    <div id="test-times">
+      <button type="button" class="time-preset" data-time="60">Schnell = 1 Minute</button>
+      <button type="button" class="time-preset" data-time="120">Standard = 2 Minuten</button>
+      <button type="button" class="time-preset" data-time="210">Geraume Zeit = 3 Minuten 30 Sekunden</button>
+      <input id="set-time" type="number" min="30" max="300" value="120" title="Eigene Zeit in Sekunden, 30 bis 300" />
+    </div>
+    <button type="button" id="start-place">Setzzeit starten</button>
+    <button type="button" id="start-opponent">Gegner startet Setzzeit</button>
+    <p class="hint" id="clock">Setzzeit noch nicht gestartet. Frist: 180 s.</p>
+    <button type="button" id="confirm-nord">Nord bestätigt</button>
+    <button type="button" id="confirm-sued">Süd bestätigt</button>
+
+    <h2>Farbe</h2>
+    <div class="colors">
+      <button class="swatch" id="pick-blue" style="background:#9fd4f2" title="Hellblau"></button>
+      <button class="swatch" id="pick-red" style="background:#f3b0b0" title="Hellrot"></button>
+    </div>
+
+    <h2>Partei</h2>
+    <button type="button" id="view-nord">Ich spiele Nord</button>
+    <button type="button" id="view-sued">Ich spiele Süd</button>
+
+    <h2>Optionen</h2>
+    <div id="options"></div>
+  </aside>
+
+  <main class="board-wrap">
+    <p class="status" id="status">Du spielst Nord. Dein Feld liegt links, der Gegner rechts.</p>
+    <div class="arena">
+      <section class="side side-left">
+        <div class="side-head">
+          <div class="side-title">
+            <h2 id="left-name">Nord</h2>
+            <span id="left-role" class="side-role" role="status"></span>
+          </div>
+          <div class="points-wrap">
+            <div class="points-octagon" id="points-left" role="status">
+              <span>Punkte</span>
+              <strong>0</strong>
+            </div>
+          </div>
+        </div>
+        <div class="grid" id="grid-left"></div>
+        <div class="own-actions">
+          <p id="warning-left" class="connect-warning hidden" role="status"></p>
+          <div class="attack-handrail">
+            <div class="attack-btn-wrap">
+              <button type="button" id="attack-btn" class="attack-btn">Angriff</button>
+            </div>
+          </div>
+          <div id="attack-set-window" class="attack-set-window" role="status">
+            <p>Angriff setzen</p>
+            <p class="attack-set-countdown" id="attack-set-countdown">—</p>
+          </div>
+        </div>
+      </section>
+      <div class="divider" aria-hidden="true"></div>
+      <section class="side side-right">
+        <div class="side-head">
+          <div class="points-wrap">
+            <div class="points-octagon" id="points-right" role="status">
+              <span>Punkte</span>
+              <strong>0</strong>
+            </div>
+          </div>
+          <div class="side-title">
+            <span id="right-role" class="side-role" role="status"></span>
+            <h2 id="right-name">Süd</h2>
+          </div>
+        </div>
+        <div class="grid" id="grid-right"></div>
+        <p id="warning-right" class="connect-warning hidden" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <div id="option-menu" class="option-menu hidden" role="menu">
+    <button type="button" id="option-remove" role="menuitem">Entfernen</button>
+    <button type="button" id="option-move" role="menuitem">Versetzen</button>
+  </div>
+
+  <div id="result-window" class="game-window hidden" role="dialog" aria-labelledby="result-title">
+    <h2 id="result-title">Ergebnis</h2>
+    <div id="result-body"></div>
+    <p id="result-timer"></p>
+    <button type="button" id="ack-nord">Nord quittiert</button>
+    <button type="button" id="ack-sued">Süd quittiert</button>
+  </div>
+
+  <div id="next-window" class="game-window hidden" role="dialog" aria-labelledby="next-title">
+    <h2 id="next-title">Nächste Runde</h2>
+    <p id="next-text">Beide Parteien haben das Ergebnis quittiert.</p>
+    <p id="next-timer"></p>
+    <button type="button" id="next-round-btn">Nächste Runde</button>
+  </div>
+
+  <div id="start-timeout-window" class="game-window hidden" role="dialog" aria-labelledby="start-timeout-title">
+    <h2 id="start-timeout-title">Setzzeit nicht gestartet</h2>
+    <p id="start-timeout-text"></p>
+    <button type="button" id="back-lobby-btn">Zur Lobby</button>
+  </div>
+
+  <div id="match-end-window" class="game-window hidden" role="dialog" aria-labelledby="match-end-title">
+    <h2 id="match-end-title">Match beendet</h2>
+    <p id="match-end-text"></p>
+    <button type="button" id="match-end-lobby">Zur Lobby</button>
+  </div>
+
+  <div id="role-window" class="game-window hidden" role="dialog" aria-labelledby="role-title">
+    <h2 id="role-title">Angreifende Partei</h2>
+    <p id="role-text"></p>
+    <button type="button" id="role-ok">OK</button>
+  </div>
+
+  <script>
+    const TEST_VERSION = true;
+    const COLS = 10;
+    const ROWS = 8;
+    const MAX_PER_OPTION = 10;
+    const OPTIONS = [
+      "Bogenschütze1", "Steinzwille1", "Kleines Holzschild1",
+      "Armbrustschütze1", "Großes Holzschild1", "Steinschleuder1", "Steinmauer1",
+      "Forschung1", "Werkstatt1", "Krankenhaus1",
+      "Gewehr1", "Pistole1", "Kanone1", "Bastion1", "Erdwall1", "Rüstung1",
+      "Forschung2", "Militär1", "Soldat", "Bastion2", "Erdwall2", "Rüstung2",
+      "Gewehr2", "Pistole2", "Kanone2", "Geschützturm1A", "Steinmauer1V"
+    ];
+    const OPTION_STATS = {
+      "Bogenschütze1": { attack: 1, defense: 2 },
+      "Steinzwille1": { attack: 1, defense: 2 },
+      "Kleines Holzschild1": { attack: 0, defense: 2 },
+      "Armbrustschütze1": { attack: 1, defense: 2 },
+      "Großes Holzschild1": { attack: 0, defense: 2 },
+      "Steinschleuder1": { attack: 1, defense: 2 },
+      "Steinmauer1": { attack: 0, defense: 2 },
+      "Forschung1": { attack: 0, defense: 5 },
+      "Werkstatt1": { attack: 0, defense: 5 },
+      "Krankenhaus1": { attack: 0, defense: 5 },
+      "Gewehr1": { attack: 1, defense: 2 },
+      "Pistole1": { attack: 1, defense: 2 },
+      "Kanone1": { attack: 1, defense: 2 },
+      "Bastion1": { attack: 0, defense: 2 },
+      "Erdwall1": { attack: 0, defense: 2 },
+      "Rüstung1": { attack: 0, defense: 2 },
+      "Forschung2": { attack: 0, defense: 7 },
+      "Militär1": { attack: 0, defense: 5 },
+      "Soldat": { attack: 3, defense: 2 },
+      "Bastion2": { attack: 0, defense: 4 },
+      "Erdwall2": { attack: 0, defense: 4 },
+      "Rüstung2": { attack: 0, defense: 4 },
+      "Gewehr2": { attack: 2, defense: 4 },
+      "Pistole2": { attack: 2, defense: 4 },
+      "Kanone2": { attack: 2, defense: 4 },
+      "Geschützturm1A": { attack: 3, defense: 2 },
+      "Steinmauer1V": { attack: 0, defense: 4 }
+    };
+
+    const state = {
+      view: "Nord",
+      selectedOption: null,
+      movingOption: null,
+      optionMenu: null,
+      colors: { Nord: null, Sued: null },
+      colorOwner: {},
+      tiles: {
+        Nord: defaultTiles(),
+        Sued: defaultTiles()
+      },
+      round: 1,
+      phase: "idle",
+      remaining: 0,
+      extra: false,
+      confirmed: { Nord: false, Sued: false },
+      started: { Nord: false, Sued: false },
+      startMiss: null,
+      matchEndText: "",
+      attacker: null,
+      roleNotice: null,
+      targets: [],
+      results: [],
+      points: { Nord: 0, Sued: 0 },
+      resultsReady: false,
+      acked: { Nord: false, Sued: false },
+      report: null,
+      drag: null
+    };
+
+    let timerId = null;
+
+    function defaultTiles() {
+      const count = 5;
+      const startY = Math.floor((ROWS - count) / 2);
+      return Array.from({ length: count }, (_, i) => ({
+        x: 0,
+        y: startY + i,
+        option: null,
+        hp: 0,
+        maxHp: 0,
+        damaged: false
+      }));
+    }
+
+    function key(x, y) { return x + "," + y; }
+
+    function occupied(side) {
+      const map = new Map();
+      state.tiles[side].forEach((tile, index) => map.set(key(tile.x, tile.y), index));
+      return map;
+    }
+
+    function components(tiles) {
+      const set = new Set(tiles.map((t) => key(t.x, t.y)));
+      const seen = new Set();
+      const groups = [];
+      tiles.forEach((tile, index) => {
+        const startId = key(tile.x, tile.y);
+        if (seen.has(startId)) return;
+        const group = [];
+        const queue = [tile];
+        seen.add(startId);
+        while (queue.length) {
+          const cur = queue.pop();
+          const curIndex = tiles.findIndex((item) => item.x === cur.x && item.y === cur.y);
+          group.push(curIndex);
+          [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx, dy]) => {
+            const nx = cur.x + dx;
+            const ny = cur.y + dy;
+            const id = key(nx, ny);
+            if (set.has(id) && !seen.has(id)) {
+              seen.add(id);
+              queue.push({ x: nx, y: ny });
+            }
+          });
+        }
+        groups.push(group);
+      });
+      return groups;
+    }
+
+    function connected(tiles) {
+      return components(tiles).length <= 1;
+    }
+
+    function disconnectedIndexes(side) {
+      const tiles = state.tiles[side];
+      const groups = components(tiles);
+      if (groups.length <= 1) return new Set();
+      groups.sort((a, b) => b.length - a.length || a[0] - b[0]);
+      const keep = new Set(groups[0]);
+      const loose = new Set();
+      tiles.forEach((_, index) => {
+        if (!keep.has(index)) loose.add(index);
+      });
+      return loose;
+    }
+
+    function colorOf(side) {
+      return state.colors[side] || (side === "Nord" ? "#d9d9d9" : "#d0d0d0");
+    }
+
+    function placedCount(side, name) {
+      return state.tiles[side].filter((tile) => tile.option === name).length;
+    }
+
+    function remainingCount(side, name) {
+      return MAX_PER_OPTION - placedCount(side, name);
+    }
+
+    function statsOf(name) {
+      return OPTION_STATS[name] || { attack: 0, defense: 0 };
+    }
+
+    function formatValue(value) {
+      return Number.isInteger(value) ? String(value) : String(value);
+    }
+
+    function currentAttack(tile) {
+      if (!tile || !tile.option) return 0;
+      const attack = statsOf(tile.option).attack;
+      if (tile.damaged && attack > 0) return attack / 2;
+      return attack;
+    }
+
+    function currentDefense(tile) {
+      if (!tile || !tile.option) return 0;
+      return tile.hp;
+    }
+
+    function setTileOption(tile, name) {
+      tile.option = name;
+      if (!name) {
+        tile.hp = 0;
+        tile.maxHp = 0;
+        tile.damaged = false;
+        return;
+      }
+      const defense = statsOf(name).defense;
+      tile.maxHp = defense;
+      tile.hp = defense;
+      tile.damaged = false;
+    }
+
+    function optionsVisible(side) {
+      if (state.phase === "reveal" || state.phase === "resolve" || state.phase === "over") return true;
+      return state.view === side;
+    }
+
+    function fillTile(el, tile, hideOptions) {
+      el.replaceChildren();
+      if (hideOptions || !tile || !tile.option) return;
+      const name = document.createElement("span");
+      name.className = "tile-name";
+      name.textContent = tile.option;
+      el.append(name);
+      const attackNow = currentAttack(tile);
+      const defenseNow = currentDefense(tile);
+      const marks = document.createElement("span");
+      marks.className = "tile-marks";
+      if (attackNow > 0) {
+        const attack = document.createElement("span");
+        attack.className = "mark-a";
+        attack.textContent = "A";
+        attack.title = "Angriff";
+        marks.append(attack);
+      }
+      if (defenseNow > 0) {
+        const defense = document.createElement("span");
+        defense.className = "mark-v";
+        defense.textContent = "V";
+        defense.title = "Verteidigung";
+        marks.append(defense);
+      }
+      if (marks.childNodes.length) el.append(marks);
+      const values = document.createElement("span");
+      values.className = "tile-values";
+      const attackValue = document.createElement("span");
+      attackValue.className = "tile-attack";
+      attackValue.textContent = formatValue(attackNow);
+      attackValue.title = "Angriff";
+      const defenseValue = document.createElement("span");
+      defenseValue.className = "tile-defense";
+      defenseValue.textContent = formatValue(defenseNow);
+      defenseValue.title = "Verteidigung";
+      values.append(attackValue, defenseValue);
+      el.append(values);
+    }
+
+    function otherSide(side) {
+      return side === "Nord" ? "Sued" : "Nord";
+    }
+
+    function availableTileCount(side) {
+      return state.tiles[side].length;
+    }
+
+    function targetKey(tile) {
+      return tile.x + "," + tile.y;
+    }
+
+    function isTargeted(tile) {
+      return targetCount(tile) > 0;
+    }
+
+    function targetCount(tile) {
+      return state.targets.filter((item) => item.x === tile.x && item.y === tile.y).length;
+    }
+
+    function attackingOptions() {
+      return state.tiles[state.attacker].filter((tile) => currentAttack(tile) > 0);
+    }
+
+    function resultFor(tile) {
+      return state.results.find((item) => item.x === tile.x && item.y === tile.y) || null;
+    }
+
+    function placementOpen() {
+      return state.phase === "idle" || state.phase === "waitOpponent" || state.phase === "placing" || state.phase === "extra";
+    }
+
+    function canPlaceOptions() {
+      return state.phase === "placing" || state.phase === "extra";
+    }
+
+    function waitingForStart() {
+      return state.phase === "idle" || state.phase === "waitOpponent";
+    }
+
+    function updateAttackUi() {
+      const btn = document.getElementById("attack-btn");
+      btn.classList.toggle("ready", state.phase === "attack");
+      btn.textContent = "Angriff";
+      const countdown = document.getElementById("attack-set-countdown");
+      if (state.phase === "attack" && state.remaining <= 10) {
+        countdown.textContent = "du hast noch 10 sek. " + state.remaining + " s";
+      } else {
+        countdown.textContent = "—";
+      }
+    }
+
+    function updateRoundWindows() {
+      const startBtn = document.getElementById("start-place");
+      const opponentStartBtn = document.getElementById("start-opponent");
+      startBtn.disabled = !waitingForStart() || state.started[state.view];
+      opponentStartBtn.disabled = !waitingForStart() || state.started[opponentSide()];
+      opponentStartBtn.textContent = sideLabel(opponentSide()) + " startet Setzzeit";
+      document.getElementById("confirm-nord").disabled = !canPlaceOptions();
+      document.getElementById("confirm-sued").disabled = !canPlaceOptions();
+      const resultWin = document.getElementById("result-window");
+      const nextWin = document.getElementById("next-window");
+      const startTimeoutWin = document.getElementById("start-timeout-window");
+      resultWin.classList.toggle("hidden", state.phase !== "resolve");
+      nextWin.classList.toggle("hidden", state.phase !== "next");
+      startTimeoutWin.classList.toggle("hidden", state.phase !== "startFail" && state.phase !== "startMiss");
+      const matchEndWin = document.getElementById("match-end-window");
+      matchEndWin.classList.toggle("hidden", state.phase !== "over");
+      if (state.phase === "over") {
+        document.getElementById("match-end-text").textContent = state.matchEndText;
+      }
+      if (state.phase === "startFail") {
+        document.getElementById("start-timeout-title").textContent = "Setzzeit nicht gestartet";
+        document.getElementById("start-timeout-text").textContent =
+          "Innerhalb der Frist wurde die Setzzeit von beiden Parteien nicht gestartet. Das Match ist beendet. Es gibt keine Punkte. Beide Parteien kehren in die Lobby zurück.";
+      }
+      if (state.phase === "startMiss") {
+        const winner = state.startMiss === "Nord" ? "Sued" : "Nord";
+        document.getElementById("start-timeout-title").textContent = "Setzzeit nicht gestartet";
+        if (state.view === winner) {
+          document.getElementById("start-timeout-text").textContent =
+            "Gegner hat Setzzeit nicht gestartet, du bekommst drei Punkte.";
+        } else {
+          document.getElementById("start-timeout-text").textContent =
+            "Du hast die Setzzeit innerhalb der Frist nicht gestartet und das Spiel verloren.";
+        }
+      }
+      if (state.phase === "resolve") {
+        document.getElementById("result-timer").textContent =
+          "Noch " + state.remaining + " s sichtbar.";
+        document.getElementById("ack-nord").disabled = state.acked.Nord;
+        document.getElementById("ack-sued").disabled = state.acked.Sued;
+        document.getElementById("ack-nord").textContent = state.acked.Nord ? "Nord hat quittiert" : "Nord quittiert";
+        document.getElementById("ack-sued").textContent = state.acked.Sued ? "Süd hat quittiert" : "Süd quittiert";
+      }
+      if (state.phase === "next") {
+        const lastRound = state.round >= 2;
+        document.getElementById("next-title").textContent = lastRound ? "Begegnung beenden" : "Nächste Runde";
+        document.getElementById("next-text").textContent = lastRound
+          ? "Beide Parteien haben das Ergebnis quittiert. Die Begegnung kann beendet werden."
+          : "Beide Parteien haben das Ergebnis quittiert.";
+        document.getElementById("next-timer").textContent =
+          "Noch " + state.remaining + " s.";
+        document.getElementById("next-round-btn").textContent = lastRound ? "Begegnung beenden" : "Nächste Runde";
+      }
+      updateRoleUi();
+    }
+
+    function roleFor(side) {
+      if (!state.attacker) return "";
+      return side === state.attacker ? "Angreifer" : "Verteidiger";
+    }
+
+    function updateRoleUi() {
+      document.getElementById("left-role").textContent = roleFor(ownSide());
+      document.getElementById("right-role").textContent = roleFor(opponentSide());
+      const roleWin = document.getElementById("role-window");
+      const blocking = state.phase === "over" || state.phase === "startFail" || state.phase === "startMiss" || state.phase === "resolve" || state.phase === "next";
+      roleWin.classList.toggle("hidden", !state.roleNotice || blocking);
+      if (!state.roleNotice || blocking) return;
+      const attacker = sideLabel(state.attacker);
+      const defender = sideLabel(otherSide(state.attacker));
+      if (state.roleNotice === "first") {
+        document.getElementById("role-title").textContent = "Angreifende Partei";
+        document.getElementById("role-text").textContent =
+          "Die zuerst angreifende Partei wurde zufällig gewählt: " + attacker + ". " + attacker + " greift an, " + defender + " verteidigt.";
+      } else {
+        document.getElementById("role-title").textContent = "Rundenwechsel";
+        document.getElementById("role-text").textContent =
+          "Die Runde hat gewechselt. " + attacker + " greift jetzt an, " + defender + " verteidigt.";
+      }
+    }
+
+    function updatePointsUi() {
+      document.querySelector("#points-left strong").textContent = String(state.points[ownSide()]);
+      document.querySelector("#points-right strong").textContent = String(state.points[opponentSide()]);
+    }
+
+    function closeOptionMenu() {
+      state.optionMenu = null;
+      const menu = document.getElementById("option-menu");
+      menu.classList.add("hidden");
+    }
+
+    function clearSelection() {
+      state.selectedOption = null;
+    }
+
+    function renderOptions() {
+      const optionsBox = document.getElementById("options");
+      [...optionsBox.querySelectorAll(".option-row")].forEach((row) => {
+        const name = row.dataset.option;
+        const remaining = remainingCount(state.view, name);
+        const button = row.querySelector("button");
+        const count = row.querySelector(".option-count");
+        count.textContent = String(remaining);
+        button.disabled = remaining <= 0 || !canPlaceOptions();
+        button.classList.toggle("active", state.selectedOption === name && remaining > 0);
+      });
+      if (state.selectedOption && remainingCount(state.view, state.selectedOption) <= 0) {
+        clearSelection();
+      }
+    }
+
+    function updateSideWarning(side, warningId) {
+      const warning = document.getElementById(warningId);
+      const disconnected = !connected(state.tiles[side]);
+      warning.classList.toggle("hidden", !disconnected);
+      if (!disconnected) {
+        warning.textContent = "";
+        return;
+      }
+      warning.textContent = side === state.view
+        ? "Kacheln sind nicht verbunden"
+        : "Gegner hat Kacheln nicht verbunden";
+    }
+
+    function ownSide() {
+      return state.view;
+    }
+
+    function opponentSide() {
+      return state.view === "Nord" ? "Sued" : "Nord";
+    }
+
+    function sideLabel(side) {
+      return side === "Sued" ? "Süd" : "Nord";
+    }
+
+    function updateConnectWarning() {
+      const leftSide = ownSide();
+      const rightSide = opponentSide();
+      updateSideWarning(leftSide, "warning-left");
+      updateSideWarning(rightSide, "warning-right");
+    }
+
+    function updateClock() {
+      const clock = document.getElementById("clock");
+      if (state.phase === "idle") {
+        clock.textContent = "Setzzeit noch nicht gestartet. Frist: " + state.remaining + " s.";
+        return;
+      }
+      if (state.phase === "waitOpponent") {
+        const waiting = state.started.Nord ? "Süd" : "Nord";
+        clock.textContent = waiting + " hat noch " + state.remaining + " s, um die Setzzeit zu starten.";
+        return;
+      }
+      if (state.phase === "startFail" || state.phase === "startMiss") {
+        clock.textContent = "Match beendet.";
+        return;
+      }
+      if (state.phase === "attack") {
+        clock.textContent = "Angriff setzen: " + state.remaining + " s. Runde " + state.round + ".";
+        return;
+      }
+      if (state.phase === "reveal") {
+        clock.textContent = "Aufdecken: " + state.remaining + " s. Runde " + state.round + ".";
+        return;
+      }
+      if (state.phase === "resolve") {
+        clock.textContent = "Ergebnis: " + state.remaining + " s. Runde " + state.round + ".";
+        return;
+      }
+      if (state.phase === "next") {
+        clock.textContent = "Weiter: " + state.remaining + " s. Runde " + state.round + ".";
+        return;
+      }
+      if (state.phase === "over") {
+        clock.textContent = "Match beendet.";
+        return;
+      }
+      const label = state.extra ? "Zusatzzeit" : "Setzzeit";
+      clock.textContent = label + ": " + state.remaining + " s. Runde " + state.round + ".";
+    }
+
+    function renderGrid(side, gridId, mirror) {
+      const grid = document.getElementById(gridId);
+      grid.replaceChildren();
+      const map = occupied(side);
+      const hideOptions = !optionsVisible(side);
+      const loose = disconnectedIndexes(side);
+      for (let y = 0; y < ROWS; y++) {
+        for (let x = 0; x < COLS; x++) {
+          const logicalX = mirror ? COLS - 1 - x : x;
+          const cell = document.createElement("div");
+          cell.className = "cell";
+          cell.dataset.side = side;
+          cell.dataset.x = String(logicalX);
+          cell.dataset.y = String(y);
+          cell.setAttribute("role", "gridcell");
+          cell.setAttribute("aria-label", (side === "Sued" ? "Süd" : "Nord") + " Feld " + logicalX + "," + y);
+          const index = map.get(key(logicalX, y));
+          if (index !== undefined) {
+            const tile = state.tiles[side][index];
+            const el = document.createElement("div");
+            el.className = "tile";
+            if (loose.has(index)) el.classList.add("disconnected");
+            if (state.movingOption && state.movingOption.side === side && state.movingOption.index === index) {
+              el.classList.add("moving");
+            }
+            const assigned = side !== state.attacker && state.phase === "attack" ? targetCount(tile) : 0;
+            if (assigned > 0) {
+              el.classList.add("targeted");
+            }
+            const result = state.resultsReady && side !== state.attacker ? resultFor(tile) : null;
+            if (result) {
+              el.classList.add("struck");
+              if (result.hit) el.classList.add("hit-mark");
+              else if (!result.occupied) el.classList.add("miss-mark");
+            }
+            el.style.background = colorOf(side);
+            fillTile(el, tile, hideOptions);
+            if (assigned > 0 && assigned <= 3) {
+              const stripes = document.createElement("div");
+              stripes.className = "target-stripes target-" + assigned;
+              for (let i = 0; i < assigned; i++) stripes.append(document.createElement("span"));
+              el.append(stripes);
+            } else if (assigned > 3) {
+              const badge = document.createElement("span");
+              badge.className = "attack-count";
+              badge.textContent = String(assigned);
+              el.append(badge);
+            }
+            el.title = hideOptions ? "Gegnerkachel" : (tile.option || "Leere Kachel");
+            el.dataset.side = side;
+            el.dataset.index = String(index);
+            el.setAttribute("role", "button");
+            el.setAttribute("aria-label", (side === "Sued" ? "Süd" : "Nord") + " Kachel " + (index + 1));
+            el.draggable = false;
+            el.addEventListener("click", (event) => {
+              event.stopPropagation();
+              onTileClick(side, index);
+            });
+            el.addEventListener("contextmenu", (event) => onTileContextMenu(event, side, index));
+            el.addEventListener("pointerdown", (event) => onTilePointerDown(event, side, index));
+            cell.append(el);
+          }
+          grid.append(cell);
+        }
+      }
+    }
+
+    function render() {
+      const leftSide = ownSide();
+      const rightSide = opponentSide();
+      document.getElementById("left-name").textContent = sideLabel(leftSide);
+      document.getElementById("right-name").textContent = sideLabel(rightSide);
+      renderGrid(leftSide, "grid-left", false);
+      renderGrid(rightSide, "grid-right", true);
+      document.getElementById("view-nord").classList.toggle("active", state.view === "Nord");
+      document.getElementById("view-sued").classList.toggle("active", state.view === "Sued");
+      updateClock();
+      updateConnectWarning();
+      renderOptions();
+      updateAttackUi();
+      updatePointsUi();
+      updateRoundWindows();
+      updateRoleUi();
+    }
+
+    function setStatus(text) {
+      document.getElementById("status").textContent = text;
+    }
+
+    function canMove(side) {
+      return side === state.view && canPlaceOptions();
+    }
+
+    function addTarget(side, index) {
+      if (state.view !== state.attacker) {
+        setStatus("Nur der Angreifer wählt die Felder.");
+        return;
+      }
+      if (side === state.attacker) {
+        setStatus("Die Felder des Gegners auswählen.");
+        return;
+      }
+      const tile = state.tiles[side][index];
+      const max = attackingOptions().length;
+      if (max <= 0) {
+        setStatus("Keine Angriffsoption ist gesetzt.");
+        return;
+      }
+      if (state.targets.length >= max) {
+        setStatus("Es dürfen höchstens " + max + " Angriffe gesetzt werden.");
+        return;
+      }
+      state.targets.push({ x: tile.x, y: tile.y });
+      setStatus("Angriff zugewiesen: " + targetCount(tile) + " auf diese Kachel. Insgesamt " + state.targets.length + " von " + max + ".");
+      render();
+    }
+
+    function removeTarget(side, index) {
+      if (state.view !== state.attacker) {
+        setStatus("Nur der Angreifer wählt die Felder.");
+        return;
+      }
+      if (side === state.attacker) return;
+      const tile = state.tiles[side][index];
+      const existing = state.targets.map((item) => item.x === tile.x && item.y === tile.y).lastIndexOf(true);
+      if (existing < 0) return;
+      state.targets.splice(existing, 1);
+      setStatus("Ein Angriff wurde von dieser Kachel genommen. Insgesamt " + state.targets.length + " von " + attackingOptions().length + ".");
+      render();
+    }
+
+    function onTileClick(side, index) {
+      if (state.drag && state.drag.moved) return;
+      closeOptionMenu();
+      if (state.phase === "attack") {
+        addTarget(side, index);
+        return;
+      }
+      if (side !== state.view) {
+        setStatus(optionsVisible(side)
+          ? "Die Kacheln und Optionen des Gegners sind sichtbar."
+          : "Die Kacheln des Gegners sind sichtbar, die Optionen bleiben verdeckt.");
+        return;
+      }
+      if (!canMove(side)) return;
+      if (state.movingOption) {
+        relocateOption(side, index);
+        return;
+      }
+      if (!state.selectedOption) return;
+      const tile = state.tiles[side][index];
+      const name = state.selectedOption;
+      if (tile.option === name) {
+        clearSelection();
+        setStatus(name + " liegt schon auf dieser Kachel. Option neu wählen.");
+        render();
+        return;
+      }
+      if (remainingCount(side, name) <= 0) {
+        clearSelection();
+        setStatus("Von " + name + " ist keine Option mehr verfügbar.");
+        render();
+        return;
+      }
+      setTileOption(tile, name);
+      clearSelection();
+      setStatus(sideLabel(side) + " setzt " + name + ". Option neu wählen.");
+      render();
+    }
+
+    function onTileContextMenu(event, side, index) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (state.phase === "attack") {
+        removeTarget(side, index);
+        return;
+      }
+      if (side !== state.view || !canMove(side)) return;
+      const tile = state.tiles[side][index];
+      if (!tile.option) return;
+      state.movingOption = null;
+      state.optionMenu = { side, index };
+      const menu = document.getElementById("option-menu");
+      menu.classList.remove("hidden");
+      const left = Math.min(event.clientX, window.innerWidth - 160);
+      const top = Math.min(event.clientY, window.innerHeight - 90);
+      menu.style.left = left + "px";
+      menu.style.top = top + "px";
+      setStatus("Gesetzte Option: entfernen oder versetzen.");
+    }
+
+    function removePlacedOption() {
+      if (!state.optionMenu) return;
+      const { side, index } = state.optionMenu;
+      const tile = state.tiles[side][index];
+      const name = tile.option;
+      setTileOption(tile, null);
+      closeOptionMenu();
+      clearSelection();
+      setStatus(name + " wurde entfernt. Option neu wählen.");
+      render();
+    }
+
+    function startMoveOption() {
+      if (!state.optionMenu) return;
+      const { side, index } = state.optionMenu;
+      const name = state.tiles[side][index].option;
+      closeOptionMenu();
+      clearSelection();
+      state.movingOption = { side, index };
+      setStatus(name + " versetzen: andere eigene Kachel anklicken.");
+      render();
+    }
+
+    function relocateOption(side, index) {
+      const moving = state.movingOption;
+      state.movingOption = null;
+      if (!moving || moving.side !== side) {
+        setStatus("Die Option bleibt auf der eigenen Seite.");
+        render();
+        return;
+      }
+      if (moving.index === index) {
+        setStatus("Versetzen abgebrochen.");
+        render();
+        return;
+      }
+      const from = state.tiles[side][moving.index];
+      const to = state.tiles[side][index];
+      const name = from.option;
+      const fromState = { option: from.option, hp: from.hp, maxHp: from.maxHp, damaged: from.damaged };
+      from.option = to.option;
+      from.hp = to.hp;
+      from.maxHp = to.maxHp;
+      from.damaged = to.damaged;
+      to.option = fromState.option;
+      to.hp = fromState.hp;
+      to.maxHp = fromState.maxHp;
+      to.damaged = fromState.damaged;
+      setStatus(name + " wurde versetzt. Option neu wählen.");
+      render();
+    }
+
+    function onTilePointerDown(event, side, index) {
+      if (event.button !== 0 || !canMove(side)) return;
+      event.preventDefault();
+      state.drag = { side, index, moved: false, startX: event.clientX, startY: event.clientY };
+      event.currentTarget.classList.add("dragging");
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+
+    function cellFromPoint(x, y) {
+      const ghost = document.getElementById("tile-ghost");
+      if (ghost) ghost.style.display = "none";
+      const stack = document.elementsFromPoint(x, y);
+      if (ghost) ghost.style.display = "";
+      for (const node of stack) {
+        const cell = node.closest(".cell");
+        if (cell) return cell;
+      }
+      return null;
+    }
+
+    function ensureGhost() {
+      let ghost = document.getElementById("tile-ghost");
+      if (!ghost) {
+        ghost = document.createElement("div");
+        ghost.id = "tile-ghost";
+        ghost.className = "tile tile-ghost";
+        document.body.append(ghost);
+      }
+      return ghost;
+    }
+
+    function moveGhost(event) {
+      const ghost = ensureGhost();
+      const size = document.querySelector(".cell")?.getBoundingClientRect().width || 76;
+      ghost.style.width = (size - 4) + "px";
+      ghost.style.height = (size - 4) + "px";
+      ghost.style.left = (event.clientX - size / 2) + "px";
+      ghost.style.top = (event.clientY - size / 2) + "px";
+      ghost.style.background = colorOf(state.drag.side);
+      ghost.hidden = false;
+    }
+
+    function clearGhost() {
+      const ghost = document.getElementById("tile-ghost");
+      if (ghost) ghost.remove();
+    }
+
+    function finishDrag(event) {
+      if (!state.drag) return;
+      const drag = state.drag;
+      state.drag = null;
+      document.querySelectorAll(".tile.dragging").forEach((tile) => tile.classList.remove("dragging"));
+      clearGhost();
+      if (!drag.moved) return;
+      const cell = cellFromPoint(event.clientX, event.clientY);
+      if (!cell || cell.dataset.side !== drag.side) {
+        setStatus("Die Kachel bleibt auf dem eigenen Spielfeld.");
+        render();
+        return;
+      }
+      moveTile(drag.side, drag.index, Number(cell.dataset.x), Number(cell.dataset.y));
+    }
+
+    function cancelDrag() {
+      if (!state.drag) return;
+      state.drag = null;
+      document.querySelectorAll(".tile.dragging").forEach((tile) => tile.classList.remove("dragging"));
+      clearGhost();
+      render();
+    }
+
+    function moveTile(side, index, x, y) {
+      const tile = state.tiles[side][index];
+      if (tile.x === x && tile.y === y) {
+        render();
+        return;
+      }
+      if (occupied(side).has(key(x, y))) {
+        setStatus("Dieses Feld ist schon belegt.");
+        render();
+        return;
+      }
+      tile.x = x;
+      tile.y = y;
+      if (!connected(state.tiles[side])) {
+        setStatus("Eine Kachel ist nicht verbunden. Sie darf vorerst liegen bleiben.");
+      } else {
+        setStatus("Feldform geändert.");
+      }
+      render();
+    }
+
+    function pickColor(color, label) {
+      if (state.colorOwner[color] && state.colorOwner[color] !== state.view) {
+        setStatus(label + " ist schon vergeben.");
+        return;
+      }
+      const previous = state.colors[state.view];
+      if (previous) delete state.colorOwner[previous];
+      state.colors[state.view] = color;
+      state.colorOwner[color] = state.view;
+      setStatus(state.view + " erhält " + label + ".");
+      render();
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerId = setInterval(() => {
+        state.remaining -= 1;
+        if (state.remaining <= 0) {
+          state.remaining = 0;
+          onTimeUp();
+        }
+        updateClock();
+        updateAttackUi();
+        updateRoundWindows();
+      }, 1000);
+    }
+
+    function chooseFirstAttacker() {
+      if (state.attacker) return;
+      state.attacker = Math.random() < 0.5 ? "Nord" : "Sued";
+      state.roleNotice = "first";
+    }
+
+    function beginStartWait() {
+      stopTimer();
+      chooseFirstAttacker();
+      state.phase = "idle";
+      state.remaining = 180;
+      state.extra = false;
+      state.started = { Nord: false, Sued: false };
+      state.startMiss = null;
+      state.confirmed = { Nord: false, Sued: false };
+      state.movingOption = null;
+      clearSelection();
+      closeOptionMenu();
+      setStatus("Beide Parteien müssen die Setzzeit starten. Dafür bleiben 3 Minuten.");
+      startTimer();
+      render();
+    }
+
+    function clampSetTime(value) {
+      let seconds = Number(value);
+      if (!Number.isFinite(seconds)) seconds = 120;
+      return Math.min(300, Math.max(30, Math.round(seconds)));
+    }
+
+    function formatSetTime(seconds) {
+      if (seconds === 60) return "Schnell, 1 Minute";
+      if (seconds === 120) return "Standard, 2 Minuten";
+      if (seconds === 210) return "Geraume Zeit, 3 Minuten 30 Sekunden";
+      const minutes = Math.floor(seconds / 60);
+      const rest = seconds % 60;
+      if (minutes === 0) return seconds + " Sekunden";
+      if (rest === 0) return minutes + (minutes === 1 ? " Minute" : " Minuten");
+      return minutes + (minutes === 1 ? " Minute " : " Minuten ") + rest + " Sekunden";
+    }
+
+    function hostSetTime() {
+      const params = new URLSearchParams(window.location.search);
+      const stored = sessionStorage.getItem("ngs-host-time");
+      const raw = params.get("time") || stored;
+      if (raw == null || raw === "") return 120;
+      return clampSetTime(raw);
+    }
+
+    function applySetTimeMenu() {
+      const seconds = hostSetTime();
+      const input = document.getElementById("set-time");
+      const testTimes = document.getElementById("test-times");
+      const hostTime = document.getElementById("host-time");
+      input.value = String(seconds);
+      if (TEST_VERSION) {
+        testTimes.classList.remove("hidden");
+        hostTime.classList.add("hidden");
+        input.disabled = false;
+      } else {
+        testTimes.classList.add("hidden");
+        hostTime.classList.remove("hidden");
+        hostTime.textContent = formatSetTime(seconds);
+        input.disabled = true;
+      }
+      configuredSetTime();
+    }
+
+    function configuredSetTime() {
+      const input = document.getElementById("set-time");
+      const seconds = clampSetTime(input.value);
+      input.value = String(seconds);
+      document.querySelectorAll(".time-preset").forEach((button) => {
+        button.classList.toggle("active", Number(button.dataset.time) === seconds);
+      });
+      sessionStorage.setItem("ngs-host-time", String(seconds));
+      if (!TEST_VERSION) {
+        document.getElementById("host-time").textContent = formatSetTime(seconds);
+      }
+      return seconds;
+    }
+
+    function beginPlacement() {
+      chooseFirstAttacker();
+      state.phase = "placing";
+      state.extra = false;
+      state.remaining = configuredSetTime();
+      state.confirmed = { Nord: false, Sued: false };
+      state.acked = { Nord: false, Sued: false };
+      state.movingOption = null;
+      state.targets = [];
+      state.results = [];
+      state.resultsReady = false;
+      state.report = null;
+      clearSelection();
+      closeOptionMenu();
+      setStatus("Beide haben die Setzzeit gestartet. " + sideLabel(state.attacker) + " greift an. Kacheln verbinden und Optionen setzen.");
+      startTimer();
+      render();
+    }
+
+    function startPlacement(side) {
+      if (!waitingForStart()) {
+        setStatus("Die Setzzeit kann in dieser Runde nur einmal gestartet werden.");
+        return;
+      }
+      if (state.started[side]) {
+        setStatus(sideLabel(side) + " hat die Setzzeit in dieser Runde schon gestartet.");
+        return;
+      }
+      state.started[side] = true;
+      if (state.started.Nord && state.started.Sued) {
+        beginPlacement();
+        return;
+      }
+      state.phase = "waitOpponent";
+      state.remaining = 60;
+      setStatus(sideLabel(side) + " hat die Setzzeit gestartet. Der Gegner hat 1 Minute, um ebenfalls zu starten.");
+      startTimer();
+      render();
+    }
+
+    function failBothStarts() {
+      stopTimer();
+      state.phase = "startFail";
+      state.remaining = 0;
+      state.startMiss = null;
+      setStatus("Die Setzzeit wurde von beiden Parteien nicht gestartet. Das Match ist beendet.");
+      render();
+    }
+
+    function failMissingStart() {
+      stopTimer();
+      const missing = state.started.Nord ? "Sued" : "Nord";
+      const winner = missing === "Nord" ? "Sued" : "Nord";
+      state.phase = "startMiss";
+      state.remaining = 0;
+      state.startMiss = missing;
+      state.points[winner] += 3;
+      setStatus(sideLabel(missing) + " hat die Setzzeit nicht gestartet. " + sideLabel(winner) + " bekommt 3 Punkte.");
+      render();
+    }
+
+    function returnToLobby() {
+      window.location.href = "../startseite/index.html?lobby=1";
+    }
+
+    function returnToMainMenu() {
+      window.location.href = "../startseite/index.html";
+    }
+
+    function endMatch() {
+      stopTimer();
+      let tieNote = "";
+      if (state.points.Nord === state.points.Sued) {
+        const lastDefender = state.attacker ? otherSide(state.attacker) : "Sued";
+        state.points[lastDefender] += 1;
+        tieNote = " Bei Gleichstand erhält der Verteidiger einen Punkt mehr.";
+      }
+      const winner = state.points.Nord > state.points.Sued ? "Nord" : "Süd";
+      state.phase = "over";
+      state.remaining = 0;
+      state.matchEndText = "Das Match ist beendet. Endergebnis: Nord " + state.points.Nord + ", Süd " + state.points.Sued + ". " + winner + " gewinnt." + tieNote;
+      setStatus("Match beendet.");
+      render();
+    }
+
+    function bothConnected() {
+      return connected(state.tiles.Nord) && connected(state.tiles.Sued);
+    }
+
+    function finishPlacement() {
+      stopTimer();
+      state.extra = false;
+      startAttackPhase();
+    }
+
+    function startAttackPhase() {
+      state.phase = "attack";
+      state.remaining = 60;
+      state.targets = [];
+      state.results = [];
+      state.resultsReady = false;
+      state.movingOption = null;
+      clearSelection();
+      closeOptionMenu();
+      setStatus(sideLabel(state.attacker) + " hat 1 Minute, um den Angriff zu setzen.");
+      startTimer();
+      render();
+    }
+
+    function applyAttackDamage() {
+      const defender = otherSide(state.attacker);
+      const attackers = attackingOptions();
+      let attackerPoints = 0;
+      let defenderPoints = 0;
+      let totalDamage = 0;
+      const hits = [];
+      const misses = [];
+      const pointLines = [];
+      const groups = [];
+      state.targets.forEach((target, index) => {
+        let group = groups.find((item) => item.x === target.x && item.y === target.y);
+        if (!group) {
+          group = { x: target.x, y: target.y, attacks: [] };
+          groups.push(group);
+        }
+        group.attacks.push(attackers[index] || null);
+      });
+      state.results = groups.map((group) => {
+        const tile = state.tiles[defender].find((item) => item.x === group.x && item.y === group.y);
+        const occupied = Boolean(tile && tile.option);
+        const optionName = occupied ? tile.option : null;
+        const damage = group.attacks.reduce((sum, optionTile) => sum + (optionTile ? currentAttack(optionTile) : 0), 0);
+        const hitCount = occupied && damage > 0 ? group.attacks.length : 0;
+        const hit = hitCount > 0;
+        let destroyed = false;
+        if (hit) {
+          tile.hp = Math.max(0, tile.hp - damage);
+          tile.damaged = tile.hp < tile.maxHp;
+          destroyed = tile.hp <= 0;
+          totalDamage += damage;
+          attackerPoints += hitCount + (destroyed ? 2 : 0);
+          pointLines.push(sideLabel(state.attacker) + " erhält " + hitCount + " Punkt" + (hitCount === 1 ? "" : "e") + " für " + hitCount + " Treffer auf " + optionName + (destroyed ? " und 2 Punkte für die Zerstörung" : "") + ".");
+          if (!destroyed) {
+            defenderPoints += 2;
+            pointLines.push(sideLabel(defender) + " erhält 2 Punkte, weil " + optionName + " verteidigt hat und nicht zerstört wurde.");
+          }
+          hits.push({ option: optionName, damage, destroyed, hp: tile.hp, hits: hitCount });
+        } else {
+          group.attacks.forEach(() => {
+            misses.push({ x: group.x, y: group.y, occupied, option: optionName });
+          });
+        }
+        return { x: group.x, y: group.y, hit, occupied, destroyed, damage, option: optionName, hits: hitCount };
+      });
+      if (!pointLines.length) {
+        pointLines.push("Keine Punkte, weil kein Treffer erzielt wurde.");
+      }
+      state.points[state.attacker] += attackerPoints;
+      state.points[defender] += defenderPoints;
+      state.report = {
+        attacker: state.attacker,
+        defender,
+        totalDamage,
+        hits,
+        misses,
+        attackerPoints,
+        defenderPoints,
+        pointLines
+      };
+    }
+
+    function fillResultBody() {
+      const body = document.getElementById("result-body");
+      body.replaceChildren();
+      const report = state.report;
+      if (!report) return;
+      const damage = document.createElement("p");
+      damage.textContent = sideLabel(report.attacker) + " hat " + formatValue(report.totalDamage) + " Schaden angerichtet.";
+      body.append(damage);
+      const hitTitle = document.createElement("p");
+      hitTitle.textContent = "Getroffene Optionen:";
+      body.append(hitTitle);
+      const hitList = document.createElement("ul");
+      if (!report.hits.length) {
+        const item = document.createElement("li");
+        item.textContent = "Keine Option wurde getroffen.";
+        hitList.append(item);
+      } else {
+        report.hits.forEach((hit) => {
+          const item = document.createElement("li");
+          item.textContent = hit.option + ": " + hit.hits + " Treffer, Schaden " + formatValue(hit.damage) + (hit.destroyed ? ", zerstört" : ", Haltbarkeit " + formatValue(hit.hp));
+          hitList.append(item);
+        });
+      }
+      body.append(hitList);
+      const missTitle = document.createElement("p");
+      missTitle.textContent = "Angriffe ohne Treffer: " + report.misses.length;
+      body.append(missTitle);
+      const pointTitle = document.createElement("p");
+      pointTitle.textContent = "Punkte:";
+      body.append(pointTitle);
+      const pointList = document.createElement("ul");
+      report.pointLines.forEach((line) => {
+        const item = document.createElement("li");
+        item.textContent = line;
+        pointList.append(item);
+      });
+      const sum = document.createElement("li");
+      sum.textContent = "Runde: " + sideLabel(report.attacker) + " " + report.attackerPoints + ", " + sideLabel(report.defender) + " " + report.defenderPoints + ". Stand: Nord " + state.points.Nord + ", Süd " + state.points.Sued + ".";
+      pointList.append(sum);
+      body.append(pointList);
+    }
+
+    function executeAttack() {
+      stopTimer();
+      state.phase = "reveal";
+      state.remaining = 5;
+      state.results = [];
+      state.resultsReady = false;
+      setStatus("Angriff von " + sideLabel(state.attacker) + " gestartet. Alle Kacheln werden sichtbar.");
+      startTimer();
+      render();
+    }
+
+    function showAttackResults() {
+      stopTimer();
+      applyAttackDamage();
+      fillResultBody();
+      const hits = state.results.filter((item) => item.hit).length;
+      state.resultsReady = true;
+      state.acked = { Nord: false, Sued: false };
+      state.phase = "resolve";
+      state.remaining = 120;
+      setStatus("Angriff von " + sideLabel(state.attacker) + " ausgeführt. Treffer: " + hits + ".");
+      startTimer();
+      render();
+    }
+
+    function ackResult(side) {
+      if (state.phase !== "resolve") return;
+      state.acked[side] = true;
+      setStatus(sideLabel(side) + " hat das Ergebnis quittiert.");
+      if (state.acked.Nord && state.acked.Sued) {
+        openNextWindow();
+        return;
+      }
+      render();
+    }
+
+    function openNextWindow() {
+      stopTimer();
+      state.phase = "next";
+      state.remaining = 120;
+      setStatus(state.round >= 2
+        ? "Beide haben quittiert. Die Begegnung kann beendet werden."
+        : "Beide haben quittiert. Die nächste Runde kann gestartet werden.");
+      startTimer();
+      render();
+    }
+
+    function continueAfterRound() {
+      stopTimer();
+      if (state.round >= 2) {
+        endMatch();
+        return;
+      }
+      state.round += 1;
+      state.attacker = otherSide(state.attacker);
+      state.tiles.Nord = defaultTiles();
+      state.tiles.Sued = defaultTiles();
+      state.targets = [];
+      state.results = [];
+      state.resultsReady = false;
+      state.report = null;
+      state.acked = { Nord: false, Sued: false };
+      state.movingOption = null;
+      clearSelection();
+      closeOptionMenu();
+      setStatus("Nächste Runde. Beide Parteien müssen die Setzzeit starten.");
+      state.roleNotice = "swap";
+      beginStartWait();
+    }
+
+    function loseDisconnected() {
+      const losers = [];
+      if (!connected(state.tiles.Nord)) losers.push("Nord");
+      if (!connected(state.tiles.Sued)) losers.push("Süd");
+      stopTimer();
+      const text = losers.join(" und ") + " hat die Kacheln nicht verbunden und verliert. Die nächste Runde beginnt.";
+      setStatus(text);
+      if (state.round >= 2) {
+        endMatch();
+        return;
+      }
+      state.round += 1;
+      if (state.attacker) state.attacker = otherSide(state.attacker);
+      state.tiles.Nord = defaultTiles();
+      state.tiles.Sued = defaultTiles();
+      state.movingOption = null;
+      state.targets = [];
+      state.results = [];
+      state.resultsReady = false;
+      state.report = null;
+      state.acked = { Nord: false, Sued: false };
+      if (losers.length === 1) {
+        state.points[losers[0] === "Süd" ? "Nord" : "Sued"] += 3;
+      }
+      clearSelection();
+      closeOptionMenu();
+      state.roleNotice = "swap";
+      beginStartWait();
+      setStatus(text + " Beide Parteien müssen die Setzzeit starten.");
+    }
+
+    function onTimeUp() {
+      if (state.phase === "idle") {
+        failBothStarts();
+        return;
+      }
+      if (state.phase === "waitOpponent") {
+        failMissingStart();
+        return;
+      }
+      if (state.phase === "placing") {
+        if (bothConnected()) {
+          finishPlacement();
+          return;
+        }
+        state.phase = "extra";
+        state.extra = true;
+        state.remaining = 10;
+        setStatus("Die Kacheln sind zu verbinden. Zusatzzeit: 10 Sekunden.");
+        startTimer();
+        render();
+        return;
+      }
+      if (state.phase === "extra") {
+        if (bothConnected()) {
+          finishPlacement();
+          return;
+        }
+        loseDisconnected();
+        return;
+      }
+      if (state.phase === "attack") {
+        executeAttack();
+        return;
+      }
+      if (state.phase === "reveal") {
+        showAttackResults();
+        return;
+      }
+      if (state.phase === "resolve") {
+        openNextWindow();
+        return;
+      }
+      if (state.phase === "next") {
+        continueAfterRound();
+      }
+    }
+
+    function confirmSide(side) {
+      if (!canPlaceOptions()) {
+        setStatus("Zuerst müssen beide Parteien die Setzzeit starten.");
+        return;
+      }
+      if (!connected(state.tiles[side])) {
+        setStatus((side === "Sued" ? "Süd" : "Nord") + " kann erst bestätigen, wenn die Kacheln verbunden sind.");
+        return;
+      }
+      state.confirmed[side] = true;
+      setStatus((side === "Sued" ? "Süd" : "Nord") + " hat das Setzen bestätigt.");
+      if (state.confirmed.Nord && state.confirmed.Sued && bothConnected()) finishPlacement();
+    }
+
+    const optionsBox = document.getElementById("options");
+    OPTIONS.forEach((name) => {
+      const row = document.createElement("div");
+      row.className = "option-row";
+      row.dataset.option = name;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = name;
+      button.addEventListener("click", () => {
+        if (!canPlaceOptions()) {
+          setStatus("Optionen dürfen erst gesetzt werden, wenn beide Parteien die Setzzeit gestartet haben.");
+          return;
+        }
+        if (remainingCount(state.view, name) <= 0) {
+          setStatus("Von " + name + " ist keine Option mehr verfügbar.");
+          return;
+        }
+        state.movingOption = null;
+        closeOptionMenu();
+        state.selectedOption = name;
+        setStatus("Option " + name + " gewählt. Eigene Kachel anklicken.");
+        render();
+      });
+      const stats = statsOf(name);
+      const attack = document.createElement("span");
+      attack.className = "option-attack";
+      attack.setAttribute("aria-label", "Angriff");
+      attack.title = "Angriff";
+      attack.textContent = String(stats.attack);
+      const defense = document.createElement("span");
+      defense.className = "option-defense";
+      defense.setAttribute("aria-label", "Verteidigung");
+      defense.title = "Verteidigung";
+      defense.textContent = String(stats.defense);
+      const count = document.createElement("span");
+      count.className = "option-count";
+      count.setAttribute("aria-label", "Verfügbar");
+      count.textContent = String(MAX_PER_OPTION);
+      row.append(button, attack, defense, count);
+      optionsBox.append(row);
+    });
+
+    document.getElementById("option-remove").addEventListener("click", (event) => {
+      event.stopPropagation();
+      removePlacedOption();
+    });
+    document.getElementById("option-move").addEventListener("click", (event) => {
+      event.stopPropagation();
+      startMoveOption();
+    });
+    document.addEventListener("click", () => closeOptionMenu());
+    document.addEventListener("contextmenu", (event) => {
+      if (!event.target.closest(".tile")) closeOptionMenu();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      closeOptionMenu();
+      if (state.movingOption) {
+        state.movingOption = null;
+        setStatus("Versetzen abgebrochen.");
+        render();
+      }
+    });
+
+    document.addEventListener("pointermove", (event) => {
+      if (!state.drag) return;
+      const dx = event.clientX - state.drag.startX;
+      const dy = event.clientY - state.drag.startY;
+      if (Math.hypot(dx, dy) > 6) {
+        state.drag.moved = true;
+        moveGhost(event);
+      }
+    });
+    document.addEventListener("pointerup", finishDrag);
+    document.addEventListener("pointercancel", cancelDrag);
+
+    document.getElementById("pick-blue").addEventListener("click", () => pickColor("#9fd4f2", "Hellblau"));
+    document.getElementById("pick-red").addEventListener("click", () => pickColor("#f3b0b0", "Hellrot"));
+    document.getElementById("view-nord").addEventListener("click", () => { state.view = "Nord"; state.movingOption = null; clearSelection(); closeOptionMenu(); setStatus("Du spielst Nord. Dein Feld liegt links, der Gegner rechts."); render(); });
+    document.getElementById("view-sued").addEventListener("click", () => { state.view = "Sued"; state.movingOption = null; clearSelection(); closeOptionMenu(); setStatus("Du spielst Süd. Dein Feld liegt links, der Gegner rechts."); render(); });
+    document.querySelectorAll(".time-preset").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.getElementById("set-time").value = button.dataset.time;
+        configuredSetTime();
+      });
+    });
+    document.getElementById("set-time").addEventListener("change", () => configuredSetTime());
+    document.getElementById("start-place").addEventListener("click", () => startPlacement(state.view));
+    document.getElementById("start-opponent").addEventListener("click", () => startPlacement(opponentSide()));
+    document.getElementById("back-lobby-btn").addEventListener("click", returnToLobby);
+    document.getElementById("match-end-lobby").addEventListener("click", returnToLobby);
+    document.getElementById("menu-lobby").addEventListener("click", returnToLobby);
+    document.getElementById("menu-abort").addEventListener("click", returnToMainMenu);
+    document.getElementById("confirm-nord").addEventListener("click", () => confirmSide("Nord"));
+    document.getElementById("confirm-sued").addEventListener("click", () => confirmSide("Sued"));
+    document.getElementById("ack-nord").addEventListener("click", () => ackResult("Nord"));
+    document.getElementById("ack-sued").addEventListener("click", () => ackResult("Sued"));
+    document.getElementById("next-round-btn").addEventListener("click", continueAfterRound);
+    document.getElementById("role-ok").addEventListener("click", () => {
+      state.roleNotice = null;
+      render();
+    });
+    document.getElementById("attack-btn").addEventListener("click", () => {
+      if (placementOpen()) {
+        setStatus("Angriff erst nach der Setzzeit.");
+        return;
+      }
+      if (state.phase !== "attack") {
+        setStatus("Angriff ist gerade nicht möglich.");
+        return;
+      }
+      executeAttack();
+    });
+
+    applySetTimeMenu();
+    beginStartWait();
+  </script>
+</body>
+</html>
