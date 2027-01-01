@@ -11,6 +11,8 @@
       --edge: #1a1a1a;
       --ink: #1c140e;
       --alert: #7a1212;
+      --tile: 2cm;
+      --rank: 0.55cm;
     }
 
     * { box-sizing: border-box; }
@@ -18,6 +20,7 @@
     html, body {
       margin: 0;
       height: 100%;
+      overflow: hidden;
       font-family: Georgia, "Palatino Linotype", Palatino, serif;
       color: var(--ink);
       background: #efe6d6;
@@ -25,27 +28,28 @@
 
     body {
       display: grid;
-      grid-template-columns: 340px 1fr;
-      min-height: 100vh;
+      grid-template-columns: 220px minmax(0, 1fr);
+      height: 100vh;
     }
 
     .menu {
       background: #3b2414;
       color: #f6ead4;
-      padding: 16px;
+      padding: 8px;
       overflow: auto;
       border-right: 3px solid #1a1a1a;
     }
 
-    h1, h2 { margin: 0 0 10px; }
-    h1 { font-size: 26px; }
-    h2 { font-size: 16px; margin-top: 16px; }
+    h1, h2 { margin: 0 0 8px; }
+    h1 { font-size: 20px; }
+    h2 { font-size: 14px; margin-top: 10px; }
 
     .menu button, .menu select, .menu input {
       width: 100%;
-      margin: 4px 0;
-      padding: 8px;
+      margin: 3px 0;
+      padding: 5px 6px;
       font: inherit;
+      font-size: 13px;
       border: 2px solid #1a1a1a;
       background: #f3e2c4;
       color: var(--ink);
@@ -75,13 +79,13 @@
     .option-count,
     .option-attack,
     .option-defense {
-      min-width: 2.2em;
-      padding: 8px 4px;
+      min-width: 1.8em;
+      padding: 5px 2px;
       text-align: center;
       background: #f3e2c4;
       color: var(--ink);
       border: 2px solid #1a1a1a;
-      font-size: 14px;
+      font-size: 12px;
     }
 
     .option-attack { color: #b00000; font-weight: bold; }
@@ -125,8 +129,12 @@
     }
 
     .board-wrap {
-      padding: 16px;
-      overflow: auto;
+      padding: 8px 10px;
+      overflow: hidden;
+      min-width: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     .status {
@@ -136,20 +144,23 @@
 
     .arena {
       display: grid;
-      grid-template-columns: 1fr 8px 1fr;
+      grid-template-columns: minmax(0, 1fr) 8px minmax(0, 1fr);
       gap: 0;
       align-items: start;
-      min-height: 70vh;
+      flex: 1;
+      min-height: 0;
+      min-width: 0;
     }
 
     .side {
       display: flex;
       flex-direction: column;
       align-items: center;
+      min-width: 0;
     }
 
     .side-head {
-      width: 20.7cm;
+      width: calc(var(--tile) * 10 + var(--rank));
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
@@ -216,13 +227,13 @@
     }
 
     .file-labels {
-      grid-template-columns: repeat(10, 2cm);
-      height: 0.55cm;
-      margin-left: 0.7cm;
+      grid-template-columns: repeat(10, var(--tile));
+      height: var(--rank);
+      margin-left: var(--rank);
     }
 
     .side-right .file-labels {
-      margin-left: 0.7cm;
+      margin-left: var(--rank);
     }
 
     .file-labels span,
@@ -238,22 +249,22 @@
     }
 
     .rank-labels {
-      grid-template-rows: repeat(8, 2cm);
-      width: 0.7cm;
+      grid-template-rows: repeat(8, var(--tile));
+      width: var(--rank);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(10, 2cm);
-      grid-template-rows: repeat(8, 2cm);
+      grid-template-columns: repeat(10, var(--tile));
+      grid-template-rows: repeat(8, var(--tile));
       width: max-content;
       background: #fff;
       border: 1px solid #111;
     }
 
     .cell {
-      width: 2cm;
-      height: 2cm;
+      width: var(--tile);
+      height: var(--tile);
       border-right: 1px solid #111;
       border-bottom: 1px solid #111;
       background: #fff;
@@ -356,7 +367,7 @@
     }
 
     .attack-map {
-      width: 20.7cm;
+      width: calc(var(--tile) * 10 + var(--rank));
       margin-top: 8px;
       padding: 6px 8px;
       background: #f3e2c4;
@@ -471,7 +482,7 @@
     .connect-warning.hidden { display: none; }
 
     .own-actions {
-      width: 20.7cm;
+      width: calc(var(--tile) * 10 + var(--rank));
       margin-top: 6px;
       display: flex;
       flex-direction: column;
@@ -634,6 +645,7 @@
 
   <main class="board-wrap">
     <p class="status" id="status">Du spielst Nord. Dein Feld liegt links, der Gegner rechts.</p>
+    <p class="hint" id="wait-banner" hidden>Warte auf einen Gegner. Du kannst schon die Farbe wählen.</p>
     <div class="arena">
       <section class="side side-left">
         <div class="side-head">
@@ -793,6 +805,8 @@
         Sued: defaultTiles()
       },
       round: 1,
+      gamesTotal: 1,
+      matchId: null,
       phase: "idle",
       remaining: 0,
       extra: false,
@@ -1029,6 +1043,71 @@
       return state.phase === "idle" || state.phase === "waitOpponent" || state.phase === "placing" || state.phase === "extra";
     }
 
+    function roundsNeeded() {
+      return Math.max(1, state.gamesTotal) * 2;
+    }
+
+    function gamesDone() {
+      if (state.phase === "over") return state.gamesTotal;
+      return Math.max(0, Math.floor((state.round - 1) / 2));
+    }
+
+    function readMatches() {
+      try {
+        return JSON.parse(localStorage.getItem("ngs-matches") || "[]");
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function writeMatches(matches) {
+      localStorage.setItem("ngs-matches", JSON.stringify(matches));
+    }
+
+    function currentMatch() {
+      if (!state.matchId) return null;
+      return readMatches().find((item) => item.id === state.matchId) || null;
+    }
+
+    function saveMatchProgress() {
+      if (!state.matchId) return;
+      const matches = readMatches();
+      const match = matches.find((item) => item.id === state.matchId);
+      if (!match) return;
+      match.points = { Nord: state.points.Nord, Sued: state.points.Sued };
+      match.round = state.round;
+      match.gamesDone = gamesDone();
+      match.gamesTotal = state.gamesTotal;
+      if (state.phase === "waiting") match.status = "waiting";
+      else if (state.phase === "over" || state.phase === "startFail") match.status = "finished";
+      else if (match.opponent) match.status = "running";
+      writeMatches(matches);
+    }
+
+    function cmToPx(cm) {
+      return cm * 96 / 2.54;
+    }
+
+    function fitBoards() {
+      const wrap = document.querySelector(".board-wrap");
+      const status = document.getElementById("status");
+      const waitBanner = document.getElementById("wait-banner");
+      const sideHead = document.querySelector(".side-head");
+      const ownActions = document.querySelector(".own-actions");
+      const attackMap = document.getElementById("attack-map");
+      if (!wrap || !sideHead || !ownActions) return;
+      const availW = wrap.clientWidth - 20;
+      const availH = wrap.clientHeight - status.offsetHeight - (waitBanner.hidden ? 0 : waitBanner.offsetHeight) - 12;
+      const mapH = attackMap.classList.contains("hidden") ? 0 : attackMap.offsetHeight + 8;
+      const chromeH = sideHead.offsetHeight + cmToPx(0.55) + Math.max(ownActions.offsetHeight, mapH + 20);
+      const rankW = cmToPx(0.55);
+      const maxByW = (availW - 8 - rankW * 2) / 20;
+      const maxByH = (availH - chromeH) / 8;
+      const tile = Math.max(28, Math.min(cmToPx(2), maxByW, maxByH));
+      document.documentElement.style.setProperty("--tile", tile + "px");
+      document.documentElement.style.setProperty("--rank", Math.max(14, tile * 0.28) + "px");
+    }
+
     function canPlaceOptions() {
       return state.phase === "placing" || state.phase === "extra";
     }
@@ -1093,7 +1172,7 @@
         document.getElementById("ack-sued").textContent = state.acked.Sued ? "Süd hat quittiert" : "Süd quittiert";
       }
       if (state.phase === "next") {
-        const lastRound = state.round >= 2;
+        const lastRound = state.round >= roundsNeeded();
         document.getElementById("next-title").textContent = lastRound ? "Begegnung beenden" : "Nächste Runde";
         document.getElementById("next-text").textContent = lastRound
           ? "Beide Parteien haben das Ergebnis quittiert. Die Begegnung kann beendet werden."
@@ -1114,7 +1193,7 @@
       document.getElementById("left-role").textContent = roleFor(ownSide());
       document.getElementById("right-role").textContent = roleFor(opponentSide());
       const roleWin = document.getElementById("role-window");
-      const blocking = state.phase === "over" || state.phase === "startFail" || state.phase === "startMiss" || state.phase === "resolve" || state.phase === "next";
+      const blocking = state.phase === "waiting" || state.phase === "over" || state.phase === "startFail" || state.phase === "startMiss" || state.phase === "resolve" || state.phase === "next";
       roleWin.classList.toggle("hidden", !state.roleNotice || blocking);
       if (!state.roleNotice || blocking) return;
       const attacker = sideLabel(state.attacker);
@@ -1203,6 +1282,10 @@
 
     function updateClock() {
       const clock = document.getElementById("clock");
+      if (state.phase === "waiting") {
+        clock.textContent = "Warte auf einen Gegner.";
+        return;
+      }
       if (state.phase === "idle") {
         clock.textContent = "Setzzeit noch nicht gestartet. Frist: " + state.remaining + " s." + pausedNote();
         return;
@@ -1392,6 +1475,10 @@
       updatePointsUi();
       updateRoundWindows();
       updateRoleUi();
+      const waitBanner = document.getElementById("wait-banner");
+      waitBanner.hidden = state.phase !== "waiting";
+      saveMatchProgress();
+      fitBoards();
     }
 
     function setStatus(text) {
@@ -2062,7 +2149,7 @@
       stopTimer();
       state.phase = "next";
       state.remaining = 120;
-      setStatus(state.round >= 2
+      setStatus(state.round >= roundsNeeded()
         ? "Beide haben quittiert. Die Begegnung kann beendet werden."
         : "Beide haben quittiert. Die nächste Runde kann gestartet werden.");
       startTimer();
@@ -2071,7 +2158,7 @@
 
     function continueAfterRound() {
       stopTimer();
-      if (state.round >= 2) {
+      if (state.round >= roundsNeeded()) {
         endMatch();
         return;
       }
@@ -2100,7 +2187,7 @@
       stopTimer();
       const text = losers.join(" und ") + " hat die Kacheln nicht verbunden und verliert. Die nächste Runde beginnt.";
       setStatus(text);
-      if (state.round >= 2) {
+      if (state.round >= roundsNeeded()) {
         endMatch();
         return;
       }
@@ -2303,8 +2390,47 @@
       executeAttack();
     });
 
+    function enterWaiting(match) {
+      stopTimer();
+      state.matchId = match.id;
+      state.gamesTotal = match.gamesTotal || 1;
+      state.view = match.hostSide === "Süd" ? "Sued" : "Nord";
+      state.phase = "waiting";
+      state.remaining = 0;
+      state.attacker = null;
+      state.roleNotice = null;
+      sessionStorage.setItem("ngs-host-time", String(match.time || 120));
+      setStatus("Warte auf einen Gegner. Du kannst schon die Farbe wählen.");
+      render();
+    }
+
+    function startJoinedMatch(match) {
+      state.matchId = match.id;
+      state.gamesTotal = match.gamesTotal || 1;
+      if (match.hostSide === "Süd") state.view = "Sued";
+      beginStartWait();
+    }
+
+    function watchMatchJoin() {
+      const match = currentMatch();
+      if (!match || state.phase !== "waiting" || !match.opponent) return;
+      startJoinedMatch(match);
+    }
+
     applySetTimeMenu();
-    beginStartWait();
+    const matchId = new URLSearchParams(window.location.search).get("match");
+    const loadedMatch = matchId ? readMatches().find((item) => item.id === matchId) : null;
+    if (loadedMatch && !loadedMatch.opponent) {
+      enterWaiting(loadedMatch);
+    } else if (loadedMatch) {
+      startJoinedMatch(loadedMatch);
+    } else {
+      beginStartWait();
+    }
+    window.addEventListener("storage", watchMatchJoin);
+    window.addEventListener("resize", fitBoards);
+    setInterval(watchMatchJoin, 800);
+    fitBoards();
   </script>
 </body>
 </html>
