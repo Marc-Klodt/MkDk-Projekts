@@ -149,7 +149,7 @@
     }
 
     .side-head {
-      width: 20cm;
+      width: 20.7cm;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
@@ -202,12 +202,51 @@
       line-height: 1.1;
     }
 
+    .board-frame {
+      width: max-content;
+      margin: 0 auto;
+    }
+
+    .file-labels,
+    .rank-labels {
+      display: grid;
+      color: #2b180d;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .file-labels {
+      grid-template-columns: repeat(10, 2cm);
+      height: 0.55cm;
+      margin-left: 0.7cm;
+    }
+
+    .side-right .file-labels {
+      margin-left: 0.7cm;
+    }
+
+    .file-labels span,
+    .rank-labels span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .board-row {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .rank-labels {
+      grid-template-rows: repeat(8, 2cm);
+      width: 0.7cm;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(10, 2cm);
       grid-template-rows: repeat(8, 2cm);
       width: max-content;
-      margin: 0 auto;
       background: #fff;
       border: 1px solid #111;
     }
@@ -279,6 +318,62 @@
     .tile.targeted {
       outline: 3px solid #2b180d;
       outline-offset: 1px;
+    }
+
+    .tile.selected-attack {
+      outline: 3px solid #f0c14b;
+      outline-offset: 1px;
+    }
+
+    .attack-to,
+    .attack-from {
+      position: absolute;
+      z-index: 3;
+      max-width: calc(100% - 4px);
+      padding: 1px 2px;
+      font-size: 9px;
+      font-weight: bold;
+      line-height: 1.1;
+      color: #111;
+      background: rgba(255, 255, 255, 0.82);
+      pointer-events: none;
+    }
+
+    .attack-to {
+      right: 2px;
+      bottom: 2px;
+    }
+
+    .attack-from {
+      left: 2px;
+      right: 2px;
+      top: 18px;
+      white-space: normal;
+    }
+
+    .attack-from span {
+      display: block;
+    }
+
+    .attack-map {
+      width: 20.7cm;
+      margin-top: 8px;
+      padding: 6px 8px;
+      background: #f3e2c4;
+      border: 2px solid #2b180d;
+    }
+
+    .attack-map.hidden { display: none; }
+
+    .attack-map p {
+      margin: 0 0 4px;
+      font-weight: bold;
+    }
+
+    .attack-map ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
     }
 
     .target-stripes {
@@ -376,7 +471,7 @@
     .connect-warning.hidden { display: none; }
 
     .own-actions {
-      width: 20cm;
+      width: 20.7cm;
       margin-top: 6px;
       display: flex;
       flex-direction: column;
@@ -507,7 +602,7 @@
     <button type="button" id="menu-lobby">Lobby</button>
     <button type="button" id="menu-abort">Abbruch</button>
     <h1>Spielfeld</h1>
-    <p class="hint">Kacheln per Drag and Drop verschieben. In der Grundeinstellung stehen die eigenen Kacheln links, von oben nach unten mittig. Die Gegnerkacheln stehen rechts. Option wählen, dann eigene Kachel. Nach dem Setzen die Option neu wählen. Rechtsklick entfernt oder versetzt eine gesetzte Option. Unverbundene Kacheln blinken dunkelrot.</p>
+    <p class="hint">Kacheln per Drag and Drop verschieben. Beide Spielfelder haben Koordinaten wie ein Schachbrett: Spalten A bis J, Reihen 1 bis 8. In der Grundeinstellung stehen die eigenen Kacheln links, von oben nach unten mittig. Die Gegnerkacheln stehen rechts. Option wählen, dann eigene Kachel. Nach dem Setzen die Option neu wählen. Rechtsklick entfernt oder versetzt eine gesetzte Option. Unverbundene Kacheln blinken dunkelrot. Beim Angriff zuerst die eigene Angriffsoption wählen, dann das Gegnerfeld. Die Zuordnung zeigt, welche Option welches Gegnerfeld angreift.</p>
 
     <h2>Setzzeit</h2>
     <p class="hint hidden" id="host-time">Standard, 2 Minuten</p>
@@ -553,7 +648,13 @@
             </div>
           </div>
         </div>
-        <div class="grid" id="grid-left"></div>
+        <div class="board-frame">
+          <div class="file-labels" id="files-left"></div>
+          <div class="board-row">
+            <div class="rank-labels" id="ranks-left"></div>
+            <div class="grid" id="grid-left"></div>
+          </div>
+        </div>
         <div class="own-actions">
           <p id="warning-left" class="connect-warning hidden" role="status"></p>
           <div class="attack-handrail">
@@ -581,7 +682,17 @@
             <h2 id="right-name">Süd</h2>
           </div>
         </div>
-        <div class="grid" id="grid-right"></div>
+        <div class="board-frame">
+          <div class="file-labels" id="files-right"></div>
+          <div class="board-row">
+            <div class="rank-labels" id="ranks-right"></div>
+            <div class="grid" id="grid-right"></div>
+          </div>
+        </div>
+        <div id="attack-map" class="attack-map hidden" role="status">
+          <p>Angriffe</p>
+          <ul id="attack-map-list"></ul>
+        </div>
         <p id="warning-right" class="connect-warning hidden" role="status"></p>
       </section>
     </div>
@@ -629,6 +740,7 @@
     const TEST_VERSION = true;
     const COLS = 10;
     const ROWS = 8;
+    const FILES = "ABCDEFGHIJ";
     const MAX_PER_OPTION = 10;
     const OPTIONS = [
       "Bogenschütze1", "Steinzwille1", "Kleines Holzschild1",
@@ -671,6 +783,7 @@
     const state = {
       view: "Nord",
       selectedOption: null,
+      selectedAttackIndex: null,
       movingOption: null,
       optionMenu: null,
       colors: { Nord: null, Sued: null },
@@ -714,6 +827,18 @@
     }
 
     function key(x, y) { return x + "," + y; }
+
+    function fileLabel(x) {
+      return FILES[x] || "?";
+    }
+
+    function rankLabel(y) {
+      return String(y + 1);
+    }
+
+    function fieldName(x, y) {
+      return fileLabel(x) + rankLabel(y);
+    }
 
     function occupied(side) {
       const map = new Map();
@@ -878,8 +1003,22 @@
       return state.targets.filter((item) => item.x === tile.x && item.y === tile.y).length;
     }
 
+    function assignmentsOn(tile) {
+      return state.targets.filter((item) => item.x === tile.x && item.y === tile.y);
+    }
+
+    function assignmentFor(fromIndex) {
+      return state.targets.find((item) => item.fromIndex === fromIndex) || null;
+    }
+
     function attackingOptions() {
       return state.tiles[state.attacker].filter((tile) => currentAttack(tile) > 0);
+    }
+
+    function attackingTileLabel(fromIndex) {
+      const tile = state.tiles[state.attacker][fromIndex];
+      if (!tile) return "Angriffsoption";
+      return (tile.option || "Angriffsoption") + " auf " + fieldName(tile.x, tile.y);
     }
 
     function resultFor(tile) {
@@ -1101,6 +1240,28 @@
       clock.textContent = label + ": " + state.remaining + " s. Runde " + state.round + "." + pausedNote();
     }
 
+    function renderBoardLabels(filesId, ranksId, mirror) {
+      const files = document.getElementById(filesId);
+      files.replaceChildren();
+      for (let x = 0; x < COLS; x++) {
+        const logicalX = mirror ? COLS - 1 - x : x;
+        const label = document.createElement("span");
+        label.textContent = fileLabel(logicalX);
+        files.append(label);
+      }
+      const ranks = document.getElementById(ranksId);
+      ranks.replaceChildren();
+      for (let y = 0; y < ROWS; y++) {
+        const label = document.createElement("span");
+        label.textContent = rankLabel(y);
+        ranks.append(label);
+      }
+    }
+
+    function showAttackMarks() {
+      return state.phase === "attack" || state.phase === "reveal" || state.phase === "resolve";
+    }
+
     function renderGrid(side, gridId, mirror) {
       const grid = document.getElementById(gridId);
       grid.replaceChildren();
@@ -1116,7 +1277,7 @@
           cell.dataset.x = String(logicalX);
           cell.dataset.y = String(y);
           cell.setAttribute("role", "gridcell");
-          cell.setAttribute("aria-label", (side === "Sued" ? "Süd" : "Nord") + " Feld " + logicalX + "," + y);
+          cell.setAttribute("aria-label", (side === "Sued" ? "Süd" : "Nord") + " Feld " + fieldName(logicalX, y));
           const index = map.get(key(logicalX, y));
           if (index !== undefined) {
             const tile = state.tiles[side][index];
@@ -1126,7 +1287,10 @@
             if (state.movingOption && state.movingOption.side === side && state.movingOption.index === index) {
               el.classList.add("moving");
             }
-            const assigned = side !== state.attacker && state.phase === "attack" ? targetCount(tile) : 0;
+            if (state.phase === "attack" && side === state.attacker && state.selectedAttackIndex === index) {
+              el.classList.add("selected-attack");
+            }
+            const assigned = side !== state.attacker && showAttackMarks() ? targetCount(tile) : 0;
             if (assigned > 0) {
               el.classList.add("targeted");
             }
@@ -1138,6 +1302,15 @@
             }
             el.style.background = colorOf(side);
             fillTile(el, tile, hideOptions);
+            if (side === state.attacker && showAttackMarks()) {
+              const ownAssignment = assignmentFor(index);
+              if (ownAssignment) {
+                const to = document.createElement("span");
+                to.className = "attack-to";
+                to.textContent = "→ " + fieldName(ownAssignment.x, ownAssignment.y);
+                el.append(to);
+              }
+            }
             if (assigned > 0 && assigned <= 3) {
               const stripes = document.createElement("div");
               stripes.className = "target-stripes target-" + assigned;
@@ -1149,11 +1322,23 @@
               badge.textContent = String(assigned);
               el.append(badge);
             }
-            el.title = hideOptions ? "Gegnerkachel" : (tile.option || "Leere Kachel");
+            if (assigned > 0) {
+              const from = document.createElement("span");
+              from.className = "attack-from";
+              from.replaceChildren();
+              assignmentsOn(tile).forEach((item) => {
+                const line = document.createElement("span");
+                const fromTile = state.tiles[state.attacker][item.fromIndex];
+                line.textContent = (fromTile && fromTile.option ? fromTile.option : "Angriff") + " " + (fromTile ? fieldName(fromTile.x, fromTile.y) : "");
+                from.append(line);
+              });
+              el.append(from);
+            }
+            el.title = hideOptions ? "Gegnerkachel " + fieldName(tile.x, tile.y) : ((tile.option || "Leere Kachel") + " auf " + fieldName(tile.x, tile.y));
             el.dataset.side = side;
             el.dataset.index = String(index);
             el.setAttribute("role", "button");
-            el.setAttribute("aria-label", (side === "Sued" ? "Süd" : "Nord") + " Kachel " + (index + 1));
+            el.setAttribute("aria-label", (side === "Sued" ? "Süd" : "Nord") + " Kachel " + (index + 1) + " auf " + fieldName(tile.x, tile.y));
             el.draggable = false;
             el.addEventListener("click", (event) => {
               event.stopPropagation();
@@ -1168,13 +1353,36 @@
       }
     }
 
+    function updateAttackMap() {
+      const box = document.getElementById("attack-map");
+      const list = document.getElementById("attack-map-list");
+      const visible = showAttackMarks() && state.attacker;
+      box.classList.toggle("hidden", !visible);
+      list.replaceChildren();
+      if (!visible) return;
+      if (!state.targets.length) {
+        const item = document.createElement("li");
+        item.textContent = "Noch kein Angriff gesetzt. Eigene Angriffsoption wählen, dann Gegnerfeld.";
+        list.append(item);
+        return;
+      }
+      state.targets.forEach((target) => {
+        const item = document.createElement("li");
+        item.textContent = attackingTileLabel(target.fromIndex) + " greift " + sideLabel(otherSide(state.attacker)) + " " + fieldName(target.x, target.y) + " an.";
+        list.append(item);
+      });
+    }
+
     function render() {
       const leftSide = ownSide();
       const rightSide = opponentSide();
       document.getElementById("left-name").textContent = sideLabel(leftSide);
       document.getElementById("right-name").textContent = sideLabel(rightSide);
+      renderBoardLabels("files-left", "ranks-left", false);
+      renderBoardLabels("files-right", "ranks-right", true);
       renderGrid(leftSide, "grid-left", false);
       renderGrid(rightSide, "grid-right", true);
+      updateAttackMap();
       document.getElementById("view-nord").classList.toggle("active", state.view === "Nord");
       document.getElementById("view-sued").classList.toggle("active", state.view === "Sued");
       updateClock();
@@ -1194,27 +1402,52 @@
       return side === state.view && canPlaceOptions();
     }
 
+    function selectAttackOption(side, index) {
+      if (state.view !== state.attacker) {
+        setStatus("Nur der Angreifer wählt die Angriffsoptionen.");
+        return;
+      }
+      if (side !== state.attacker) return;
+      const tile = state.tiles[side][index];
+      if (currentAttack(tile) <= 0) {
+        setStatus("Diese Kachel hat keine Angriffsoption.");
+        return;
+      }
+      state.selectedAttackIndex = index;
+      const assigned = assignmentFor(index);
+      setStatus(assigned
+        ? attackingTileLabel(index) + " greift " + fieldName(assigned.x, assigned.y) + " an. Anderes Gegnerfeld wählen, um den Angriff zu versetzen."
+        : attackingTileLabel(index) + " gewählt. Gegnerfeld anklicken.");
+      render();
+    }
+
     function addTarget(side, index) {
       if (state.view !== state.attacker) {
         setStatus("Nur der Angreifer wählt die Felder.");
         return;
       }
       if (side === state.attacker) {
-        setStatus("Die Felder des Gegners auswählen.");
+        selectAttackOption(side, index);
+        return;
+      }
+      if (state.selectedAttackIndex === null) {
+        setStatus("Zuerst die eigene Angriffsoption wählen, dann das Gegnerfeld.");
+        return;
+      }
+      const fromIndex = state.selectedAttackIndex;
+      const fromTile = state.tiles[state.attacker][fromIndex];
+      if (!fromTile || currentAttack(fromTile) <= 0) {
+        state.selectedAttackIndex = null;
+        setStatus("Zuerst die eigene Angriffsoption wählen, dann das Gegnerfeld.");
         return;
       }
       const tile = state.tiles[side][index];
-      const max = attackingOptions().length;
-      if (max <= 0) {
-        setStatus("Keine Angriffsoption ist gesetzt.");
-        return;
-      }
-      if (state.targets.length >= max) {
-        setStatus("Es dürfen höchstens " + max + " Angriffe gesetzt werden.");
-        return;
-      }
-      state.targets.push({ x: tile.x, y: tile.y });
-      setStatus("Angriff zugewiesen: " + targetCount(tile) + " auf diese Kachel. Insgesamt " + state.targets.length + " von " + max + ".");
+      const existing = state.targets.findIndex((item) => item.fromIndex === fromIndex);
+      if (existing >= 0) state.targets.splice(existing, 1);
+      state.targets.push({ x: tile.x, y: tile.y, fromIndex });
+      const next = state.tiles[state.attacker].findIndex((item, itemIndex) => currentAttack(item) > 0 && !assignmentFor(itemIndex));
+      state.selectedAttackIndex = next >= 0 ? next : fromIndex;
+      setStatus(attackingTileLabel(fromIndex) + " greift " + sideLabel(side) + " " + fieldName(tile.x, tile.y) + " an. Insgesamt " + state.targets.length + " von " + attackingOptions().length + ".");
       render();
     }
 
@@ -1223,12 +1456,27 @@
         setStatus("Nur der Angreifer wählt die Felder.");
         return;
       }
-      if (side === state.attacker) return;
+      if (side === state.attacker) {
+        const existing = state.targets.findIndex((item) => item.fromIndex === index);
+        if (existing < 0) return;
+        state.targets.splice(existing, 1);
+        state.selectedAttackIndex = index;
+        setStatus(attackingTileLabel(index) + " greift nicht mehr an. Insgesamt " + state.targets.length + " von " + attackingOptions().length + ".");
+        render();
+        return;
+      }
       const tile = state.tiles[side][index];
-      const existing = state.targets.map((item) => item.x === tile.x && item.y === tile.y).lastIndexOf(true);
+      let existing = -1;
+      if (state.selectedAttackIndex !== null) {
+        existing = state.targets.findIndex((item) => item.fromIndex === state.selectedAttackIndex && item.x === tile.x && item.y === tile.y);
+      }
+      if (existing < 0) {
+        existing = state.targets.map((item) => item.x === tile.x && item.y === tile.y).lastIndexOf(true);
+      }
       if (existing < 0) return;
+      const removed = state.targets[existing];
       state.targets.splice(existing, 1);
-      setStatus("Ein Angriff wurde von dieser Kachel genommen. Insgesamt " + state.targets.length + " von " + attackingOptions().length + ".");
+      setStatus(attackingTileLabel(removed.fromIndex) + " greift " + fieldName(tile.x, tile.y) + " nicht mehr an. Insgesamt " + state.targets.length + " von " + attackingOptions().length + ".");
       render();
     }
 
@@ -1567,6 +1815,7 @@
       state.confirmed = { Nord: false, Sued: false };
       state.acked = { Nord: false, Sued: false };
       state.movingOption = null;
+      state.selectedAttackIndex = null;
       state.targets = [];
       state.results = [];
       state.resultsReady = false;
@@ -1661,9 +1910,10 @@
       state.results = [];
       state.resultsReady = false;
       state.movingOption = null;
+      state.selectedAttackIndex = null;
       clearSelection();
       closeOptionMenu();
-      setStatus(sideLabel(state.attacker) + " hat 1 Minute, um den Angriff zu setzen.");
+      setStatus(sideLabel(state.attacker) + " hat 1 Minute, um den Angriff zu setzen. Eigene Angriffsoption wählen, dann Gegnerfeld.");
       startTimer();
       render();
     }
@@ -1684,7 +1934,7 @@
           group = { x: target.x, y: target.y, attacks: [] };
           groups.push(group);
         }
-        group.attacks.push(attackers[index] || null);
+        group.attacks.push(state.tiles[state.attacker][target.fromIndex] || attackers[index] || null);
       });
       state.results = groups.map((group) => {
         const tile = state.tiles[defender].find((item) => item.x === group.x && item.y === group.y);
@@ -1705,10 +1955,10 @@
             defenderPoints += 2;
             pointLines.push(sideLabel(defender) + " erhält 2 Punkte, weil " + optionName + " verteidigt hat und nicht zerstört wurde.");
           }
-          hits.push({ option: optionName, damage, destroyed, hp: tile.hp, hits: hitCount });
+          hits.push({ option: optionName, damage, destroyed, hp: tile.hp, hits: hitCount, field: fieldName(group.x, group.y) });
         } else {
           group.attacks.forEach(() => {
-            misses.push({ x: group.x, y: group.y, occupied, option: optionName });
+            misses.push({ x: group.x, y: group.y, occupied, option: optionName, field: fieldName(group.x, group.y) });
           });
         }
         return { x: group.x, y: group.y, hit, occupied, destroyed, damage, option: optionName, hits: hitCount };
@@ -1749,7 +1999,7 @@
       } else {
         report.hits.forEach((hit) => {
           const item = document.createElement("li");
-          item.textContent = hit.option + ": " + hit.hits + " Treffer, Schaden " + formatValue(hit.damage) + (hit.destroyed ? ", zerstört" : ", Haltbarkeit " + formatValue(hit.hp));
+          item.textContent = hit.option + " auf " + hit.field + ": " + hit.hits + " Treffer, Schaden " + formatValue(hit.damage) + (hit.destroyed ? ", zerstört" : ", Haltbarkeit " + formatValue(hit.hp));
           hitList.append(item);
         });
       }
@@ -1835,6 +2085,7 @@
       state.report = null;
       state.acked = { Nord: false, Sued: false };
       state.movingOption = null;
+      state.selectedAttackIndex = null;
       clearSelection();
       closeOptionMenu();
       setStatus("Nächste Runde. Beide Parteien müssen die Setzzeit starten.");
@@ -1858,6 +2109,7 @@
       state.tiles.Nord = defaultTiles();
       state.tiles.Sued = defaultTiles();
       state.movingOption = null;
+      state.selectedAttackIndex = null;
       state.targets = [];
       state.results = [];
       state.resultsReady = false;
@@ -2015,8 +2267,8 @@
 
     document.getElementById("pick-blue").addEventListener("click", () => pickColor("#9fd4f2", "Hellblau"));
     document.getElementById("pick-red").addEventListener("click", () => pickColor("#f3b0b0", "Hellrot"));
-    document.getElementById("view-nord").addEventListener("click", () => { state.view = "Nord"; state.movingOption = null; clearSelection(); closeOptionMenu(); setStatus("Du spielst Nord. Dein Feld liegt links, der Gegner rechts."); render(); });
-    document.getElementById("view-sued").addEventListener("click", () => { state.view = "Sued"; state.movingOption = null; clearSelection(); closeOptionMenu(); setStatus("Du spielst Süd. Dein Feld liegt links, der Gegner rechts."); render(); });
+    document.getElementById("view-nord").addEventListener("click", () => { state.view = "Nord"; state.movingOption = null; state.selectedAttackIndex = null; clearSelection(); closeOptionMenu(); setStatus("Du spielst Nord. Dein Feld liegt links, der Gegner rechts."); render(); });
+    document.getElementById("view-sued").addEventListener("click", () => { state.view = "Sued"; state.movingOption = null; state.selectedAttackIndex = null; clearSelection(); closeOptionMenu(); setStatus("Du spielst Süd. Dein Feld liegt links, der Gegner rechts."); render(); });
     document.querySelectorAll(".time-preset").forEach((button) => {
       button.addEventListener("click", () => {
         document.getElementById("set-time").value = button.dataset.time;

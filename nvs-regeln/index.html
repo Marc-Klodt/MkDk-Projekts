@@ -38,341 +38,351 @@
 <body>
   <main>
     <h1>NvS Regeln</h1>
-    <ul>
-    <li>Spielregeln-Version: <strong>1.0.40</strong></li>
-    <li>Spiel-Version: <strong>0.1.36</strong></li>
-    </ul>
-    <h2>Ziel</h2>
-    <p>Zwei Parteien, <strong>Nord</strong> und <strong>S&#252;d</strong>, treten gegeneinander an. Abwechselnd wird angegriffen und verteidigt. Ein spielbares Programm folgt sp&#228;ter. Diese Datei h&#228;lt die bisher festgelegten Regeln fest.</p>
-    <h2>Parteien und Start</h2>
-    <ul>
-    <li>Zwei Parteien: Nord und S&#252;d.</li>
-    <li>Wer in der ersten Runde angreift, wird zuf&#228;llig entschieden.</li>
-    <li>Beide Parteien erhalten eine Meldung, welche Partei zuerst als angreifende Partei gew&#228;hlt wurde.</li>
-    <li>Danach wechseln Angriff und Verteidigung.</li>
-    <li>Nach dem Rundenwechsel erhalten beide Parteien eine Meldung, welche Partei jetzt angreift und welche verteidigt.</li>
-    <li>&#220;ber jedem Spielfeld steht neben dem Schriftzug der Partei, ob sie Angreifer oder Verteidiger ist.</li>
-    <li>Ein Spiel ist: jede Partei greift einmal an.</li>
-    <li>Ein Match besteht aus einmal Angreifen und einmal Verteidigen. Das sind zwei Runden und zugleich das Minimum eines Matches.</li>
-    <li>Vorerst wird lokal getestet. Sp&#228;ter soll das Spiel online &#252;ber den Browser mit Login laufen.</li>
-    <li>In der ersten Testversion gelten keine Kosten f&#252;r Optionen. Alle bis hierhin definierten Optionen sind frei verf&#252;gbar.</li>
-    <li>In der ersten Testversion sind von jeder Optionsart h&#246;chstens 10 St&#252;ck verf&#252;gbar.</li>
-    <li>In der ersten Testversion gilt die Feldanzahl von Level 1 bis 3: je 5 Felder.</li>
-    <li>Am selben Rechner sieht in der ersten Testversion jeder alles. Die Optionen werden nicht verdeckt gesetzt.</li>
-    <li>In der ersten Testversion werden alle Setzzeitfristen angezeigt, aber angehalten.</li>
-    <li>Die Setzzeitfristen gelten erst ab der ersten lauff&#228;higen Spielversion.</li>
-    <li>Die Sonderwirkung von Forschung, Werkstatt, Krankenhaus und Milit&#228;r kommt sp&#228;ter.</li>
-    </ul>
-    <h2>Hauptmen&#252;</h2>
-    <ul>
-    <li>Die Startseite ist das Hauptmen&#252; von Nord gegen S&#252;d.</li>
-    <li>Der Hintergrund stellt realistisch wirkendes Holz dar.</li>
-    <li>Oben mittig steht der Schriftzug <strong>Nord vs S&#252;d</strong>.</li>
-    <li>Das Hauptmen&#252; besteht aus einzelnen Fenstern bzw. Auswahlbereichen.</li>
-    <li>Oben rechts liegt der Button <strong>Login</strong>. Er &#246;ffnet ein separates Fenster f&#252;r den zuk&#252;nftigen Login.</li>
-    <li>Links am Rand liegt eine Navigationsleiste. Der Rahmen umfasst den ganzen linken Bereich.</li>
-    <li>In der Navigationsleiste liegen die Buttons <strong>Lobby</strong>, <strong>Spielregeln</strong>, <strong>Statistiken</strong>, <strong>Platzhalter 1</strong>, <strong>Platzhalter 2</strong> und <strong>Platzhalter 3</strong>.</li>
-    <li>Ganz unten in der Navigationsleiste liegt der Button <strong>Beenden</strong>. Er beendet die Anwendung Nord vs S&#252;d.</li>
-    <li>Im Hauptmen&#252; gibt es kein eigenes Fenster <strong>Hauptmen&#252;</strong>. Die Fl&#228;che bleibt frei, bis ein Bereich ge&#246;ffnet wird.</li>
-    <li>Jedes ge&#246;ffnete Fenster im Hauptmen&#252; l&#228;sst sich zus&#228;tzlich mit einem <strong>X</strong> oben rechts im Fenster schlie&#223;en.</li>
-    <li><strong>Spielregeln</strong> &#246;ffnet eine verk&#252;rzte, vorl&#228;ufige Fassung der Spielregeln.</li>
-    <li><strong>Lobby</strong> f&#252;hrt in die Lobby. Aus der Lobby f&#252;hrt ein Button zur&#252;ck ins Hauptmen&#252;.</li>
-    <li><strong>Statistiken</strong> &#246;ffnet die Statistikanzeige.</li>
-    </ul>
-    <h3>Verk&#252;rzte Spielregeln</h3>
-    <p>Nord und S&#252;d greifen abwechselnd an. Ein Match besteht aus einmal Angreifen und einmal Verteidigen, also aus zwei Runden. Die zuerst angreifende Partei wird zuf&#228;llig gew&#228;hlt. Beide Parteien erhalten dazu eine Meldung. Nach dem Rundenwechsel erhalten beide Parteien eine Meldung, welche Partei jetzt angreift und welche verteidigt. &#220;ber jedem Spielfeld steht neben dem Schriftzug der Partei, ob sie Angreifer oder Verteidiger ist. Der Host stellt vor dem Erstellen die Setzzeit und die eigene Partei ein. In der Lobby stehen die Setzzeiten <strong>Schnell</strong> = 1 Minute, <strong>Standard</strong> = 2 Minuten und <strong>Geraume Zeit</strong> = 3 Minuten 30 Sekunden. Eine eigene Zeit bleibt m&#246;glich, jedoch nicht k&#252;rzer als 30 Sekunden und nicht l&#228;nger als 5 Minuten. In der Men&#252;leiste des Spiels wird nur die vom Host eingestellte oder ausgew&#228;hlte Setzzeit angezeigt. Nur in der ersten Testversion werden dort alle Setzzeiten angezeigt. In der ersten Testversion werden alle Setzzeitfristen angezeigt, aber angehalten. Die Setzzeitfristen gelten erst ab der ersten lauff&#228;higen Spielversion. Das eigene Spielfeld liegt immer links, der Gegner immer rechts. In der Grundeinstellung stehen die eigenen Kacheln links vom Spielfeld, von oben nach unten mittig. Die Ansicht vom Gegner ist rechts ausgerichtet. Die Kacheln werden per Drag and Drop verschoben und m&#252;ssen verbunden bleiben. Eine Option wird gew&#228;hlt, gesetzt und danach neu gew&#228;hlt. Mit Rechtsklick l&#228;sst sich eine gesetzte Option entfernen oder versetzen. Neben jeder Option stehen Angriff, Verteidigung und die verf&#252;gbare Anzahl. Auf der Kachel stehen unten links der Angriffswert in Rot und der Verteidigungswert in Gr&#252;n. Diese Werte sind doppelt so gro&#223;. Eine Angriffsoption tr&#228;gt ein kleines rotes A, eine Verteidigungsoption ein kleines gr&#252;nes V. Sind beide Attribute vorhanden, stehen beide Kennzeichen auf der Kachel. In der Testversion sind von jeder Optionsart h&#246;chstens 10 St&#252;ck verf&#252;gbar. Beide Parteien m&#252;ssen zuerst die Setzzeit starten. Erst danach d&#252;rfen beide ihre Optionen auf den verf&#252;gbaren Kacheln positionieren. Startet keine Partei die Setzzeit innerhalb von 3 Minuten, erscheint ein Fenster: die Setzzeit wurde innerhalb der Frist von beiden Parteien nicht gestartet, das Match ist beendet, es gibt keine Punkte, beide kehren in die Lobby zur&#252;ck. Startet nur eine Partei die Setzzeit, hat der Gegner 1 Minute, um ebenfalls zu starten. Tut er das nicht, erscheint das Fenster <strong>Gegner hat Setzzeit nicht gestartet, du bekommst drei Punkte.</strong> Die Partei, die gestartet hat, bekommt 3 Punkte. Die andere Partei erh&#228;lt den Hinweis, dass sie die Setzzeit innerhalb der Frist nicht gestartet hat und das Spiel verloren hat. Beide setzen ihre Optionen und k&#246;nnen fr&#252;her best&#228;tigen. Die Setzzeit kann in derselben Runde nur einmal gestartet werden. Nach der Setzzeit hat der Angreifer 1 Minute, um den Angriff zu setzen. Der Angreifer darf mit seinen gesetzten Angriffsoptionen auch nur eine Kachel des Gegners angreifen, um die Option des Gegners eher vernichten zu k&#246;nnen. Mehrere Optionen auf eine Kachel zu setzen bleibt unm&#246;glich. Eine Angriffsoption f&#228;rbt die Gegnerkachel einfarbig, zwei zweifarbig, drei dreifarbig. Bei mehr als drei Angriffsoptionen auf derselben Gegnerkachel steht die Anzahl auf der Kachel. W&#228;hrend der ganzen Angriffsetzphase leuchtet der Button <strong>Angriff</strong> gr&#252;n, weil der Angriff jederzeit ausgef&#252;hrt werden darf. Bei einer Restzeit von 10 Sekunden erscheint im Fenster <strong>Angriff setzen</strong> der Countdown mit dem Hinweis <strong>du hast noch 10 sek.</strong> Der Button <strong>Angriff</strong> steht immer links unter dem eigenen Spielfeld. Er ist halb so gro&#223; und hat die Form eines Oktagons. Die Umrandung sieht wie ein Holzhandlauf aus. Solange der Angriff nicht gestartet werden kann bzw. darf, hat der Button die Farbe Rosso Corsa. Nach dem Start des Angriffs werden alle Kacheln sichtbar. Nach weiteren 5 Sekunden zeigen die Kacheln, ob der Gegner dort angegriffen hat. Danach &#246;ffnet sich ein Ergebnisfenster mit Schaden, getroffenen Optionen und Punkten. Der Verteidiger erh&#228;lt 2 Punkte nur dann, wenn eine Option verteidigt hat und in der Runde nicht zerst&#246;rt wird. Das Ergebnis bleibt h&#246;chstens 2 Minuten sichtbar und kann quittiert werden. Haben beide quittiert, folgt ein Fenster zur n&#228;chsten Runde oder zum Beenden der Begegnung. Dieser Schritt hat ebenfalls h&#246;chstens 2 Minuten. Wenn das Match zu Ende ist, &#246;ffnet sich ein Fenster mit dem Hinweis, dass das Match beendet ist, dem Endergebnis und dem Weg zur&#252;ck zur Lobby. Die Werte der Optionen werden angepasst und bleiben sichtbar, bis die n&#228;chste Runde startet. Die erzielten Punkte stehen &#252;ber den beiden Spielfeldern nahe der Mittellinie in je einem Fenster mit Oktagonform. Danach wechseln die Seiten.</p>
-    <h2>Match und Lobby</h2>
-    <ul>
-    <li>Aus dem Hauptmen&#252; kommt man in die Lobby. Von der Lobby kommt man zur&#252;ck ins Hauptmen&#252;.</li>
-    <li>Es gibt eine Lobby. Spieler bieten sich dort f&#252;r Matches an oder erstellen ein Match und warten auf einen Gegner.</li>
-    <li>Der Host bzw. der Ersteller muss beim Erstellen vorher die Zeit einstellen, die jede Partei zum Setzen der Optionen bekommt. So kann ein potenzieller Spieler entscheiden, ob er beitritt oder ein anderes Spiel sucht bzw. selbst eines erstellt.</li>
-    <li>In der Lobby werden vordefinierte Setzzeiten angezeigt: <strong>Schnell</strong> = 1 Minute, <strong>Standard</strong> = 2 Minuten, <strong>Geraume Zeit</strong> = 3 Minuten 30 Sekunden.</li>
-    <li>Die Option, eine eigene Zeit einzustellen, bleibt bestehen. Die eigene Zeit darf nicht k&#252;rzer als 30 Sekunden und nicht l&#228;nger als 5 Minuten sein.</li>
-    <li>In der Men&#252;leiste des Spiels wird nur die vom Host eingestellte oder ausgew&#228;hlte Setzzeit angezeigt.</li>
-    <li>Nur in der ersten Testversion werden in der Men&#252;leiste des Spiels alle Setzzeiten angezeigt.</li>
-    <li>In der ersten Testversion werden alle Setzzeitfristen angezeigt, aber angehalten.</li>
-    <li>Die Setzzeitfristen gelten erst ab der ersten lauff&#228;higen Spielversion.</li>
-    <li>Der Host bzw. der Spielersteller w&#228;hlt beim Erstellen die Partei, mit der er an den Start gehen m&#246;chte: <strong>Nord</strong> oder <strong>S&#252;d</strong>. Der Gegner spielt die andere Partei.</li>
-    <li>Der Gegner muss best&#228;tigen, um beizutreten. Das gilt f&#252;r alle Matcharten.</li>
-    <li>Ein Match besteht mindestens aus zwei Runden: einmal Angriff und einmal Abwehr.</li>
-    <li>Vorauswahl <strong>Solo Match</strong>: ein Spiel. Jede Partei greift einmal an. Danach ist das Match vorbei. Es k&#246;nnen neue Gegner gesucht oder mit demselben Gegner noch einmal gespielt werden.</li>
-    <li>Vorauswahl <strong>Drei Match</strong>: drei Spiele. Jede Partei greift dreimal an. Danach ist das Match vorbei. Es k&#246;nnen neue Gegner gesucht oder mit demselben Gegner noch einmal gespielt werden.</li>
-    <li>Vorauswahl <strong>F&#252;nfer Match</strong>: f&#252;nf Spiele. Jede Partei greift f&#252;nfmal an. Danach ist das Match vorbei. Es k&#246;nnen neue Gegner gesucht oder mit demselben Gegner noch einmal gespielt werden.</li>
-    <li>Vorauswahl <strong>Frei einstellbar</strong>: die Anzahl der Spiele kann frei eingestellt werden. Es werden so viele Spiele gespielt, wie voreingestellt. Danach ist das Match vorbei. Es k&#246;nnen neue Gegner gesucht oder mit demselben Gegner weitergespielt werden.</li>
-    </ul>
-    <h2>Felder, Raster, Belegung</h2>
-    <ul>
-    <li>Jede Partei hat eigene Felder.</li>
-    <li>Level 1 bis 3: je 5 Felder. Danach plus 1 Feld pro Level, h&#246;chstens 50 Felder.</li>
-    <li>In der ersten Testversion gelten je 5 Felder.</li>
-    <li>In jeder Runde darf nur die maximale Anzahl an Optionen gesetzt werden, egal was in der Reserve liegt. Die H&#246;chstzahl ergibt sich aus den verf&#252;gbaren Kacheln und der festgelegten Belegung.</li>
-    <li>Die Felder liegen als Raster, das mit dem Level w&#228;chst.</li>
-    <li>Die Startform der Felder wird immer von oben nach unten in einer Spalte dargestellt.</li>
-    <li>In der Grundeinstellung stehen die eigenen Kacheln links vom eigenen Spielfeld und sind von oben nach unten mittig ausgerichtet.</li>
-    <li>Die Ansicht vom Gegner ist rechts ausgerichtet. Die gegnerischen Kacheln stehen in der Grundeinstellung rechts vom gegnerischen Spielfeld und sind von oben nach unten mittig ausgerichtet.</li>
-    <li>Die Felder sind vom Spieler frei konfigurierbar.</li>
-    <li>Die verf&#252;gbaren Kacheln werden per Drag and Drop auf dem eigenen Spielfeld verschoben.</li>
-    <li>Felder m&#252;ssen zusammenh&#228;ngend in der Vertikalen und in der Horizontalen sein. Verbindungen nur an den Ecken gelten nicht.</li>
-    <li>Felder d&#252;rfen nicht einzeln stehen.</li>
-    <li>Wird eine Kachel so abgelegt, dass sie nicht mit den anderen verbunden ist, darf sie vorerst auf dem Spielfeld liegen bleiben. Diese Kachel blinkt dunkelrot.</li>
-    <li>Sind die eigenen Kacheln nicht verbunden, steht mittig unter dem eigenen Spielfeld der Hinweis <strong>Kacheln sind nicht verbunden</strong>.</li>
-    <li>Sind die Kacheln des Gegners nicht verbunden, steht mittig unter dem gegnerischen Spielfeld der Hinweis <strong>Gegner hat Kacheln nicht verbunden</strong>.</li>
-    <li>Die Fenster f&#252;r diese Hinweise sind halb so gro&#223; wie zuvor.</li>
-    <li>Die Hinweise erscheinen nur, sobald Kacheln nicht verbunden sind, und bleiben sichtbar, bis die jeweiligen Kacheln wieder ordnungsgem&#228;&#223; verbunden sind. Eine Best&#228;tigung mit OK ist nicht n&#246;tig.</li>
-    <li>Sind die verf&#252;gbaren Kacheln nach Ablauf der Setzzeit nicht miteinander verbunden, erscheint erneut ein Hinweis, dass die Kacheln zu verbinden sind. Daf&#252;r gibt es zus&#228;tzlich 10 Sekunden.</li>
-    <li>Sind die Kacheln nach diesen 10 Sekunden immer noch nicht verbunden, ist das Spiel f&#252;r die Partei verloren, die ihre Kacheln nicht verbunden hat. Danach beginnt die n&#228;chste Runde.</li>
-    <li>Das Raster wird in viereckigen Kacheln der Gr&#246;&#223;e 2 x 2 cm dargestellt.</li>
-    <li>Die Kacheln haben einen hellblauen Hintergrund f&#252;r Spieler Eins und einen hellroten Hintergrund f&#252;r Spieler Zwei, jeweils mit dunkelgrauer bis schwarzer Umrandung.</li>
-    <li>Die Farben der Spieler sind ausw&#228;hlbar. Wer eine Farbe zuerst anklickt, bekommt diese Farbe zugewiesen.</li>
-    <li>Der Spieler sieht immer das eigene Spielfeld links, unabh&#228;ngig davon, ob er Nord oder S&#252;d gew&#228;hlt hat.</li>
-    <li>Der Gegner wird immer auf der rechten Seite angezeigt.</li>
-    <li>Beide Parteien sehen immer die Spielfeldkacheln des Gegners.</li>
-    <li>In der ersten Testversion am selben Rechner sind auch die gesetzten Optionen sichtbar.</li>
-    <li>Auf einem Feld liegt h&#246;chstens eine Option. Mehrere Optionen auf eine Kachel zu setzen bleibt unm&#246;glich.</li>
-    <li>Der Angreifer darf mit seinen gesetzten Angriffsoptionen auch nur eine Kachel des Gegners angreifen, um die Option des Gegners eher vernichten zu k&#246;nnen.</li>
-    <li>Mehrere Angriffsoptionen d&#252;rfen dieselbe Gegnerkachel treffen. Der Schaden dieser Angriffe wird zusammengez&#228;hlt.</li>
-    <li>Markiert eine Angriffsoption eine Gegnerkachel, erscheint eine Farbe. Markieren zwei Angriffsoptionen dieselbe Gegnerkachel, erscheint die Kachel zweifarbig. Markieren drei Angriffsoptionen dieselbe Gegnerkachel, erscheint die Kachel dreifarbig. Werden mehr als drei Angriffsoptionen einer Gegnerkachel zugewiesen, steht statt der Farben die Anzahl der angreifenden Optionen auf der Kachel.</li>
-    <li>H&#246;chstens 50 Prozent der Felder d&#252;rfen belegt werden, 50 Prozent bleiben frei. Bei ungerader Feldzahl darf das zus&#228;tzliche Feld belegt werden.</li>
-    <li>Mindestens 30 Prozent aller Felder m&#252;ssen belegt sein, aufgerundet. Bei 5 Feldern also mindestens 2 Felder.</li>
-    <li>Es muss immer mindestens eine Verteidigungsoption auf dem Feld stehen.</li>
-    <li>Dieselbe Optionsart darf mehrfach gew&#228;hlt werden, solange Mindestverteidigung, Mindestbelegung und H&#246;chstzahl eingehalten werden.</li>
-    <li>Nach dem Setzen einer Option muss dieselbe Optionsart neu gew&#228;hlt werden, wenn sie erneut gesetzt werden soll. Das ist m&#246;glich, solange von dieser Optionsart noch St&#252;cke verf&#252;gbar sind.</li>
-    <li>Mit Rechtsklick auf eine gesetzte Option &#246;ffnet sich ein kleines Auswahlmen&#252;. Dort l&#228;sst sich die Option entfernen oder versetzen.</li>
-    <li>Auf Level 1 bis 3 sind nur die drei Startoptionen verf&#252;gbar, und es sind auch nur drei Optionen ausw&#228;hlbar.</li>
-    </ul>
-    <h3>Feldanzahl nach Level</h3>
-    <ul>
-    <li>Level 1 bis 3: 5 Felder</li>
-    <li>Ab Level 4: plus 1 Feld pro Level</li>
-    <li>H&#246;chstzahl: 50 Felder</li>
-    </ul>
-    <h2>Reserve</h2>
-    <ul>
-    <li>Level 1 bis 4: die Reserve hat noch keine Funktion.</li>
-    <li>Ab Level 5: Reserve verf&#252;gbar, mit 3 Reservisten best&#252;ckbar.</li>
-    <li>Ab Level 10: Reserve mit 6 Reservisten best&#252;ckbar.</li>
-    <li>Die Reserve fasst sp&#228;ter h&#246;chstens 10 Optionen.</li>
-    <li>Zugriff auf die Reserve nur in der Vorbereitung. W&#228;hrend Angriff oder Verteidigung ist die Reserve nicht verf&#252;gbar.</li>
-    </ul>
-    <h2>Punkte und Erfolg</h2>
-    <p>Alle Spiele ab Level 1 werden gleich bewertet. Es &#228;ndern sich nur die freigeschalteten M&#246;glichkeiten und die Spieldauer durch Strategie und Aufbau.</p>
-    <ul>
-    <li>Ein Spiel ist einmal Angreifen und einmal Verteidigen.</li>
-    <li>Erfolg hat, wer am Ende mehr Punkte als der Gegner hat.</li>
-    <li>Bei Gleichstand bekommt der Verteidiger einen Punkt mehr und gilt damit als Gewinner.</li>
-    <li>Angreifer: 1 Punkt pro Treffer.</li>
-    <li>Angreifer: bei Zerst&#246;rung zus&#228;tzlich 2 Punkte, zusammen also 3 Punkte.</li>
-    <li>Angreifer: Angriffe ohne Treffer geben 0 Punkte.</li>
-    <li>Verteidiger: 2 Punkte, nur wenn eine Option verteidigt hat und in der Runde nicht zerst&#246;rt wird.</li>
-    <li>Wird die verteidigende Option zerst&#246;rt, gibt es f&#252;r diese Verteidigung keine Punkte.</li>
-    <li>Bricht eine Seite ab oder best&#228;tigt sie nicht, bekommt das Gegen&#252;ber 3 Punkte. Das Spiel endet, das Gegen&#252;ber gewinnt.</li>
-    </ul>
-    <h2>Levelaufstieg</h2>
-    <ul>
-    <li>Bis Level 9: 3 erfolgreiche Spiele, dann ein Level h&#246;her.</li>
-    <li>Ab Level 10: 5 erfolgreiche Spiele.</li>
-    <li>Ab Level 25: 10 erfolgreiche Spiele.</li>
-    <li>Ab Level 50: 20 erfolgreiche Spiele, danach bleibt diese Schwelle.</li>
-    <li>Level 99 ist das normale H&#246;chstlevel.</li>
-    <li>Nach 5000 gewonnenen Spielen: Level 100 Star Gamer.</li>
-    <li>Ein erfolgreiches Spiel ist ein Punktesieg.</li>
-    </ul>
-    <h2>Optionen nach Level</h2>
-    <p>In der ersten Testversion sind alle hier definierten Optionen frei verf&#252;gbar, unabh&#228;ngig vom Level. Von jeder Optionsart sind in der Testversion h&#246;chstens 10 St&#252;ck verf&#252;gbar. Die Level-Freischaltung gilt f&#252;r die sp&#228;tere Vollversion.</p>
-    <h3>Level 1 bis 3, immer verf&#252;gbar</h3>
-    <ul>
-    <li>Bogensch&#252;tze1, Angreifer</li>
-    <li>Steinzwille1, Angreifer</li>
-    <li>Kleines Holzschild1, Verteidiger</li>
-    </ul>
-    <h3>Ab Level 4</h3>
-    <ul>
-    <li>Armbrustsch&#252;tze1, Angreifer</li>
-    <li>Gro&#223;es Holzschild1, Verteidiger</li>
-    </ul>
-    <h3>Ab Level 6</h3>
-    <ul>
-    <li>Steinschleuder1, Angreifer</li>
-    <li>Steinmauer1, Verteidiger</li>
-    </ul>
-    <h3>Ab Level 7</h3>
-    <ul>
-    <li>Geb&#228;ude Forschung1</li>
-    </ul>
-    <h3>Ab Level 8</h3>
-    <ul>
-    <li>Werkstatt1</li>
-    <li>Krankenhaus1</li>
-    </ul>
-    <h3>Ab Level 10</h3>
-    <ul>
-    <li>Einfaches Schwarzpulver-Gewehr1, Angreifer</li>
-    <li>Pistole1, Angreifer</li>
-    <li>Kanone1, Angreifer</li>
-    <li>Bastion1, Verteidiger</li>
-    <li>Erdwall1, Verteidiger</li>
-    <li>R&#252;stung1, Verteidiger</li>
-    </ul>
-    <h3>Ab Level 13</h3>
-    <ul>
-    <li>Forschung2, Verbesserung von Forschung1</li>
-    <li>Geb&#228;ude Milit&#228;r1</li>
-    </ul>
-    <h3>Ab Level 14</h3>
-    <ul>
-    <li>Soldat, Angriff +3, Verteidigung +2</li>
-    <li>Bastion2, Verteidiger</li>
-    <li>Erdwall2, Verteidiger</li>
-    <li>R&#252;stung2, Verteidiger</li>
-    </ul>
-    <h3>Ab Level 15</h3>
-    <ul>
-    <li>Gewehr2, Angreifer</li>
-    <li>Pistole2, Angreifer</li>
-    <li>Kanone2, Angreifer</li>
-    </ul>
-    <h2>Werte der Optionen</h2>
-    <ul>
-    <li>Angriffsoptionen mit 1: Angriff +1, Verteidigung +2.</li>
-    <li>Reine Verteidigungsoptionen mit 1: Angriff +0, Verteidigung +2.</li>
-    <li>Eine Verteidigungsoption1 kann ein direkt anliegendes Nachbarfeld im Raster mit +1 Verteidigung unterst&#252;tzen. Dann hat sie auf dem eigenen Feld +1 Verteidigung weniger. Die Verteidigungspunkte werden also geteilt.</li>
-    <li>Anliegend im Raster: oben, unten, links, rechts, sofern dort ein eigenes Feld liegt.</li>
-    <li>Angriffs- und Verteidigungsoptionen mit 2 werden doppelt aufgewertet. Angriff2: Angriff +2, Verteidigung +4. Verteidigung2: Angriff +0, Verteidigung +4, Unterst&#252;tzung eines Nachbarfelds +2 bei eigener Verteidigung +2.</li>
-    <li>Soldat: Angriff +3, Verteidigung +2.</li>
-    <li>Geb&#228;ude belegen ein Feld. Forschung schaltet Verbesserungen frei. Werkstatt repariert oder baut. Krankenhaus beschleunigt Regeneration. Milit&#228;r st&#228;rkt Soldaten.</li>
-    <li>In der ersten Testversion haben Forschung, Werkstatt, Krankenhaus und Milit&#228;r noch keine Sonderwirkung. Sie z&#228;hlen mit ihrer Verteidigung.</li>
-    <li>Geb&#228;ude mit Angriffsoption werden hinter dem Wert mit <strong>A</strong> gekennzeichnet, zum Beispiel Gesch&#252;tzturm1A.</li>
-    <li>Geb&#228;ude zur reinen Verteidigung werden hinter dem Wert mit <strong>V</strong> gekennzeichnet, zum Beispiel Steinmauer1V.</li>
-    <li>Geb&#228;ude mit Wert 1 und Kennung A: Angriff +3, Verteidigung +2.</li>
-    <li>Geb&#228;ude mit Wert 1 und Kennung V: Angriff +0, Verteidigung +4.</li>
-    <li>Geb&#228;ude ohne Kennung A oder V erhalten automatisch immer Verteidigung +5. Dazu geh&#246;ren Forschung1, Werkstatt1, Krankenhaus1 und Milit&#228;r1.</li>
-    <li>Geb&#228;ude werden nur in Einerschritten aufgewertet, also immer nur um den Faktor 1.</li>
-    <li>Eine Aufwertung ist nur einmal pro Level m&#246;glich, falls sie verf&#252;gbar ist.</li>
-    <li>Bei einer Aufwertung von Geb&#228;uden mit A oder V steigen Angriff und Verteidigung jeweils nur um 1.</li>
-    <li>Geb&#228;ude mit A oder V, die nur Angriff oder nur Verteidigung haben, werden nur in diesem Bereich um 1 erh&#246;ht.</li>
-    <li>Geb&#228;ude ohne A und V bekommen bei jeder Aufwertung immer +2 Verteidigung dazu.</li>
-    <li>Beispiel: Forschung1 mit Verteidigung +5 wird zu Forschung2 mit Verteidigung +7.</li>
-    </ul>
-    <h2>Rundenablauf</h2>
-    <ol>
-    <li>Der Host stellt beim Erstellen die Setzzeit und die eigene Partei ein. In der Lobby stehen die Setzzeiten <strong>Schnell</strong> = 1 Minute, <strong>Standard</strong> = 2 Minuten und <strong>Geraume Zeit</strong> = 3 Minuten 30 Sekunden. Eine eigene Zeit bleibt m&#246;glich, jedoch nicht k&#252;rzer als 30 Sekunden und nicht l&#228;nger als 5 Minuten. Dieselbe Zeit gilt f&#252;r beide Seiten. Die Partei ist <strong>Nord</strong> oder <strong>S&#252;d</strong>. In der Men&#252;leiste des Spiels wird nur die vom Host eingestellte oder ausgew&#228;hlte Setzzeit angezeigt. Nur in der ersten Testversion werden dort alle Setzzeiten angezeigt.</li>
-    <li>In einem Match setzen beide Parteien einmal Optionen f&#252;r den Angriff und f&#252;r einen m&#246;glichen Gegenschlag.</li>
-    <li>Beide Parteien m&#252;ssen die Setzzeit starten. Erst wenn beide die Setzzeit gestartet haben, d&#252;rfen beide ihre Optionen auf den verf&#252;gbaren Kacheln positionieren.</li>
-    <li>Startet keine der beiden Parteien die Setzzeit innerhalb von 3 Minuten, erscheint ein Fenster mit dem Hinweis, dass die Setzzeit innerhalb der Frist von beiden Parteien nicht gestartet worden ist. Das Match ist beendet. Es gibt keine Punkte. Beide Parteien werden zur&#252;ck in die Lobby verwiesen.</li>
-    <li>Startet nur eine Partei die Setzzeit, hat der Gegner 1 Minute, um ebenfalls seine Setzzeit zu starten. Startet er nicht, erscheint nach 1 Minute das Fenster <strong>Gegner hat Setzzeit nicht gestartet, du bekommst drei Punkte.</strong> Die Partei, die die Setzzeit gestartet hat, bekommt 3 Punkte. Der Gegner, der die Setzzeit nicht gestartet hat, bekommt keine Punkte und den Hinweis, dass er die Setzzeit innerhalb der Frist nicht gestartet hat und das Spiel verloren hat.</li>
-    <li>In der vorgegebenen Zeit verschieben Angreifer und Verteidiger ihre Kacheln per Drag and Drop und setzen ihre Optionen auf die eigenen Felder. Eine Option wird nach dem Setzen neu gew&#228;hlt. Mit Rechtsklick l&#228;sst sich eine gesetzte Option entfernen oder versetzen. Es darf nur die maximale Anzahl gesetzt werden. Unverbundene Kacheln blinken dunkelrot.</li>
-    <li>In der ersten Testversion am selben Rechner sehen beide Seiten das Setzen der Optionen.</li>
-    <li>Beide Parteien haben einen Best&#228;tigungsbutton. Wer fr&#252;her fertig ist, best&#228;tigt das Setzen und muss nicht bis zum Ablauf der eingestellten Zeit warten. Best&#228;tigen ist nur m&#246;glich, wenn die eigenen Kacheln verbunden sind.</li>
-    <li>Die Setzzeit kann in derselben Runde von jeder Partei nur einmal gestartet werden.</li>
-    <li>In der ersten Testversion werden alle Setzzeitfristen angezeigt, aber angehalten. Dazu geh&#246;ren die Frist zum Starten der Setzzeit, die Frist f&#252;r den Gegnerstart, die Setzzeit selbst und die Zusatzzeit zum Verbinden der Kacheln. Diese Fristen gelten erst ab der ersten lauff&#228;higen Spielversion.</li>
-    <li>L&#228;uft die Setzzeit ab und sind die Kacheln einer Partei nicht verbunden, erscheint der Hinweis, dass die Kacheln zu verbinden sind. Diese Partei erh&#228;lt zus&#228;tzlich 10 Sekunden. Bleiben die Kacheln danach unverbunden, verliert diese Partei das Spiel, und die n&#228;chste Runde beginnt.</li>
-    <li>Nach der Setzzeit hat der Angreifer 1 Minute, um den Angriff zu setzen. Er weist seine gesetzten Angriffsoptionen den Kacheln des Gegners zu und darf <strong>Angriff</strong> jederzeit in dieser Minute dr&#252;cken. Mehrere Angriffsoptionen d&#252;rfen dieselbe Gegnerkachel treffen, auch nur eine einzige Gegnerkachel. So kann der Angreifer die Option des Gegners eher vernichten. Mehrere Optionen auf eine eigene Kachel zu setzen bleibt unm&#246;glich. Eine zugewiesene Angriffsoption f&#228;rbt die Gegnerkachel einfarbig, zwei zweifarbig, drei dreifarbig. Bei mehr als drei Angriffsoptionen auf derselben Gegnerkachel steht die Anzahl auf der Kachel. In der ersten Testversion sind je 5 Felder verf&#252;gbar.</li>
-    <li>Der Button <strong>Angriff</strong> steht immer links unter dem eigenen Spielfeld. Er ist halb so gro&#223; und hat die Form eines Oktagons. Die Umrandung sieht wie ein Holzhandlauf aus. Solange der Angriff nicht gestartet werden kann bzw. darf, hat der Button die Farbe Rosso Corsa. W&#228;hrend der ganzen Angriffsetzphase leuchtet er gr&#252;n, weil der Angriff jederzeit ausgef&#252;hrt werden darf und kann.</li>
-    <li>Unter dem Button steht das Fenster <strong>Angriff setzen</strong>. Bei einer Restzeit von 10 Sekunden wird dort der Countdown eingeblendet mit dem Hinweis <strong>du hast noch 10 sek.</strong></li>
-    <li>Sobald <strong>Angriff</strong> gedr&#252;ckt wurde, kann der Verteidiger nichts mehr ver&#228;ndern und muss den Angriff abwarten.</li>
-    <li>Dr&#252;ckt der Angreifer <strong>Angriff</strong> nicht innerhalb der 1 Minute, startet der Angriff automatisch.</li>
-    <li>Nach dem Start des Angriffs werden alle Kacheln sichtbar gemacht.</li>
-    <li>Nach weiteren 5 Sekunden wird auf den Kacheln angezeigt, ob der Gegner dort angegriffen hat. Alle markierten Felder werden mit einem Schwertsymbol gekennzeichnet. Leeres Feld: kein Schaden. Belegtes Feld: Treffer auf die dortige Option.</li>
-    <li>Wurde ein Feld mit Option getroffen, markiert ein kleiner gr&#252;ner Haken das Feld und zeigt Schaden oder Zerst&#246;rung bis zum Start der n&#228;chsten Runde.</li>
-    <li>Wurde nichts getroffen, wird das Feld bis zum Start der n&#228;chsten Runde mit einem kleinen roten X gekennzeichnet.</li>
-    <li>Die Werte der getroffenen Optionen werden angepasst und bleiben f&#252;r alles sichtbar, bis die n&#228;chste Runde gestartet wird.</li>
-    <li>Die erzielten Punkte stehen &#252;ber den beiden Spielfeldern nahe der Mittellinie. Jede Seite hat daf&#252;r ein eigenes Fenster mit Oktagonform.</li>
-    <li>Nach dem Angriff &#246;ffnet sich ein Fenster. Darin steht, wer wie viel Schaden angerichtet hat, welche Optionen getroffen wurden und welche Punkte wer wof&#252;r bekommt.</li>
-    <li>Das Ergebnis bleibt h&#246;chstens 2 Minuten sichtbar und kann mit einem Button quittiert werden.</li>
-    <li>Haben beide Parteien das Ergebnis quittiert, &#246;ffnet sich ein Fenster mit einem Button zur n&#228;chsten Runde bzw. zum Beenden der Begegnung.</li>
-    <li>Dieser Button muss ebenfalls innerhalb von h&#246;chstens 2 Minuten gedr&#252;ckt werden. Wird er nicht gedr&#252;ckt, beginnt automatisch die n&#228;chste Runde oder die Begegnung wird beendet.</li>
-    <li>Nach dem Angriff einer Partei wechseln die Seiten. Der bisherige Angreifer verteidigt, der bisherige Verteidiger greift an. Beide Parteien erhalten eine Meldung, welche Partei jetzt angreift und welche verteidigt.</li>
-    <li>Ein Match ist nach zwei Runden vorbei: einmal angreifen und einmal verteidigen. Beim Solo Match ist das ein Angriff und eine Verteidigung.</li>
-    <li>Wenn das Match zu Ende ist, &#246;ffnet sich ein Fenster. Darin steht, dass das Match beendet ist, das Endergebnis und ein Hinweis zur&#252;ck zur Lobby.</li>
-    </ol>
-    <h2>Layout</h2>
-    <ul>
-    <li>Das Spielfeld wird durch eine klar sichtbare Linie in der Mitte getrennt.</li>
-    <li>Links liegt immer das eigene Spielfeld, rechts immer das Spielfeld des Gegners.</li>
-    <li>&#220;ber jedem Spielfeld steht neben dem Schriftzug <strong>Nord</strong> und neben dem Schriftzug <strong>S&#252;d</strong>, ob die Partei Angreifer oder Verteidiger ist.</li>
-    <li>In der Grundeinstellung stehen die eigenen Kacheln links vom eigenen Spielfeld, von oben nach unten mittig.</li>
-    <li>Die Ansicht vom Gegner ist rechts ausgerichtet. Die gegnerischen Kacheln stehen in der Grundeinstellung rechts vom gegnerischen Spielfeld, von oben nach unten mittig.</li>
-    <li>Links oder rechts entsteht eine Men&#252;leiste mit Platz f&#252;r die verf&#252;gbaren Optionen. Die Leiste schlie&#223;t mit dem Bildschirmrand ab, damit das Layout den ganzen Bildschirm nutzt.</li>
-    <li>Oben in der Men&#252;leiste des Spiels liegen die Buttons <strong>Lobby</strong> und <strong>Abbruch</strong>. <strong>Lobby</strong> f&#252;hrt zur&#252;ck in die Lobby. <strong>Abbruch</strong> f&#252;hrt zur&#252;ck ins Hauptmen&#252;.</li>
-    <li>Neben jeder w&#228;hlbaren Option stehen der Angriffswert, daneben der Verteidigungswert und die Anzahl der noch verf&#252;gbaren St&#252;cke dieser Optionsart. Der Angriffswert steht immer zuerst.</li>
-    <li>In der Men&#252;leiste des Spiels wird nur die vom Host eingestellte oder ausgew&#228;hlte Setzzeit angezeigt.</li>
-    <li>Nur in der ersten Testversion werden in der Men&#252;leiste des Spiels alle Setzzeiten angezeigt.</li>
-    <li>Eine Angriffsoption ist auf der Kachel mit einem kleinen roten <strong>A</strong> gekennzeichnet.</li>
-    <li>Eine Verteidigungsoption ist auf der Kachel mit einem kleinen gr&#252;nen <strong>V</strong> gekennzeichnet.</li>
-    <li>Sind Angriff und Verteidigung beide vorhanden, tr&#228;gt die Kachel das kleine rote <strong>A</strong> und das kleine gr&#252;ne <strong>V</strong>.</li>
-    <li>Unten links auf der Kachel stehen die Werte der Option: der Angriffswert in Rot, daneben der Verteidigungswert in Gr&#252;n.</li>
-    <li>Die Anzeigen der Werte in den Kacheln sind doppelt so gro&#223;.</li>
-    <li>Der Button <strong>Angriff</strong> steht immer links unterhalb des eigenen Spielfeldes.</li>
-    <li>Der Button <strong>Angriff</strong> ist halb so gro&#223; und hat die Form eines Oktagons.</li>
-    <li>Die Umrandung des Buttons <strong>Angriff</strong> sieht wie ein Holzhandlauf aus.</li>
-    <li>Solange der Angriff nicht gestartet werden kann bzw. darf, hat der Button <strong>Angriff</strong> die Farbe Rosso Corsa.</li>
-    <li>W&#228;hrend der ganzen Angriffsetzphase leuchtet der Button <strong>Angriff</strong> gr&#252;n.</li>
-    <li>Unter dem Button <strong>Angriff</strong> steht ein eigenes Fenster mit der Beschriftung <strong>Angriff setzen</strong>.</li>
-    <li>Bei einer Restzeit von 10 Sekunden erscheint in diesem Fenster der Countdown mit dem Hinweis <strong>du hast noch 10 sek.</strong></li>
-    <li>Nach dem Angriff &#246;ffnet sich ein Ergebnisfenster. Nach dem Quittieren beider Parteien &#246;ffnet sich ein Fenster zur n&#228;chsten Runde bzw. zum Beenden der Begegnung.</li>
-    <li>Nach dem Start des Angriffs werden alle Kacheln sichtbar gemacht.</li>
-    <li>Nach weiteren 5 Sekunden zeigen die Kacheln, ob der Gegner dort angegriffen hat.</li>
-    <li>Die angepassten Werte der Optionen bleiben sichtbar, bis die n&#228;chste Runde gestartet wird.</li>
-    <li>&#220;ber den beiden Spielfeldern nahe der Mittellinie steht je ein Fenster mit Oktagonform f&#252;r die erzielten Punkte.</li>
-    <li>Das Raster des Spielfelds ist wei&#223; mit kleinen d&#252;nnen schwarzen Linien und in Vierecke von 2 x 2 cm unterteilt. Die verf&#252;gbaren Spielfeldkacheln werden daran ausgerichtet.</li>
-    <li>Die Spielfeldkacheln selbst bleiben 2 x 2 cm gro&#223;, mit der gew&#228;hlten Spielerfarbe und dunkelgrauer bis schwarzer Umrandung.</li>
-    <li>Unter dem eigenen Spielfeld erscheint mittig der Hinweis <strong>Kacheln sind nicht verbunden</strong>, solange die eigenen Kacheln nicht verbunden sind.</li>
-    <li>Unter dem gegnerischen Spielfeld erscheint mittig der Hinweis <strong>Gegner hat Kacheln nicht verbunden</strong>, solange die gegnerischen Kacheln nicht verbunden sind.</li>
-    <li>Die Fenster f&#252;r diese Hinweise sind halb so gro&#223;.</li>
-    <li>Im Spielermen&#252; gibt es eine Anzeige und Tauschoption f&#252;r Punkte und Kredits sowie eine Statistikanzeige.</li>
-    </ul>
-    <h2>Kredits und Statistik</h2>
-    <ul>
-    <li>Punkte k&#246;nnen in Kredits getauscht werden. 1 Punkt entspricht 100 Kredits.</li>
-    <li>Im Spielermen&#252; gibt es eine Anzeige der Punkte und Kredits sowie eine Tauschoption.</li>
-    <li>Im Spielermen&#252; gibt es eine Statistikanzeige.</li>
-    <li>Die Statistik zeigt die insgesamt gesammelten bzw. verdienten Punkte, Absch&#252;sse, Zerst&#246;rungen auf der Gegnerseite, Verluste auf der eigenen Seite sowie gewonnene und verlorene Spiele.</li>
-    <li>Mit Kredits sollen sp&#228;ter Optionen gekauft, verbessert, erneuert und repariert werden.</li>
-    <li>In der ersten Testversion gelten keine Kosten f&#252;r Optionen.</li>
-    <li>In der ersten Testversion sind von jeder Optionsart h&#246;chstens 10 St&#252;ck verf&#252;gbar.</li>
-    </ul>
-    <h2>Haltbarkeit, Schaden, Regeneration</h2>
-    <ul>
-    <li>Die Verteidigung einer Option ist zugleich ihre Haltbarkeit. Eine Standard- bzw. Verteidigungsoption1 startet mit Haltbarkeit 2.</li>
-    <li>Angriff +1 verursacht Schaden 1. Beispiel: Verteidigung +2 minus Schaden 1 ergibt Haltbarkeit 1. Ein weiterer Treffer mit Schaden 1 ergibt 0, die Option ist zerst&#246;rt.</li>
-    <li>Besch&#228;digte Angriffsoptionen greifen immer nur mit der H&#228;lfte ihres Angriffswerts an. Angriff +1 wird dann zu Schaden 0,5. Angriff +2 wird dann zu Schaden 1.</li>
-    <li>Wird eine unbesch&#228;digte Option mit Haltbarkeit 2 von Schaden 0,5 getroffen, sinkt die Haltbarkeit auf 1,5. Sie gilt als besch&#228;digt und greift danach selbst nur noch mit halbem Angriff an.</li>
-    <li>Eine Option ist zerst&#246;rt bei Haltbarkeit 0.</li>
-    <li>Beispiele: 2 minus 1 ergibt 1. 2 minus 0,5 ergibt 1,5. 1,5 minus 0,5 ergibt 1. 1 minus 1 ergibt 0. 0,5 minus 0,5 ergibt 0.</li>
-    <li>Besch&#228;digt ist jede Option unter ihrer vollen Haltbarkeit. Sie darf weiter angreifen und verteidigen, ist aber schw&#228;cher.</li>
-    <li>Der Spieler darf eine besch&#228;digte Option weiter nutzen oder sie eine Runde aussetzen lassen.</li>
-    <li>Regeneration heilt 0,5 Haltbarkeit pro Aussetz-Runde, kostenlos &#252;ber Rundenzeit. Aus 1,5 wird 2. Aus 1 wird 1,5.</li>
-    <li>Zerst&#246;rte Optionen bleiben zerst&#246;rt.</li>
-    <li>Sp&#228;ter: st&#228;rkere Optionen, mehr Haltbarkeit, l&#228;ngere Regeneration im Verh&#228;ltnis, sowie Sofort-Reparatur gegen Kredits.</li>
-    </ul>
-    <h2>Spielende</h2>
-    <ul>
-    <li>Das Match endet nach zwei Runden: einmal Angriff und einmal Abwehr.</li>
-    <li>Wenn das Match zu Ende ist, &#246;ffnet sich ein Fenster mit dem Hinweis, dass das Match beendet ist, dem Endergebnis und dem Weg zur&#252;ck zur Lobby.</li>
-    <li>Der Verteidiger hat keine Optionen mehr.</li>
-    <li>Eine Seite gibt auf, bricht ab, beendet das Spiel oder loggt sich aus. Das Gegen&#252;ber bekommt 3 Punkte und gewinnt.</li>
-    <li>Startet keine Partei die Setzzeit innerhalb von 3 Minuten, endet das Match ohne Punkte. Beide Parteien kehren in die Lobby zur&#252;ck.</li>
-    <li>Startet nur eine Partei die Setzzeit und der Gegner startet innerhalb von 1 Minute nicht, bekommt die startende Partei 3 Punkte. Der Gegner hat das Spiel verloren.</li>
-    <li>Wird das Ergebnisfenster oder das Fenster zur n&#228;chsten Runde nach 2 Minuten nicht bedient, l&#228;uft der Ablauf automatisch weiter.</li>
-    <li>Sind die Kacheln einer Partei nach der Setzzeit und der zus&#228;tzlichen Verbindungszeit von 10 Sekunden nicht verbunden, verliert diese Partei das Spiel. Danach beginnt die n&#228;chste Runde.</li>
-    </ul>
-    <h2>Noch offen</h2>
-    <ul>
-    <li>Genaue Nutzenwerte der Geb&#228;ude, etwa wie stark Krankenhaus die Regeneration beschleunigt. Die Sonderwirkung kommt nach der ersten Testversion.</li>
-    <li>Ab welchem Level Gesch&#252;tzturm1A und Steinmauer1V freigeschaltet werden.</li>
-    <li>Welche Farben au&#223;er Hellblau und Hellrot zur Auswahl stehen.</li>
-    <li>Genaue Kreditpreise f&#252;r Kauf, Verbesserung, Erneuerung und Reparatur.</li>
-    </ul>
-    <h2>Desktop-Symbol</h2>
-    <p>Zum sp&#228;teren Spielstart liegt auf dem Windows-Desktop das Symbol <strong>Nord gegen S&#252;d</strong> mit <strong>N &amp; S</strong>. Ein Klick &#246;ffnet vorerst den Projektordner. Das Spiel selbst ist noch nicht startbar.</p>
-    <h2>Versionen</h2>
-    <ul>
-    <li>Die Spielregeln haben eine eigene Versionsnummer, aktuell <strong>1.0.40</strong>.</li>
-    <li>Das Spiel hat eine eigene Versionsnummer, aktuell <strong>0.1.36</strong>.</li>
-    <li>Bei jeder &#196;nderung an den Spielregeln steigt die Regelversion.</li>
-    <li>Bei jeder &#196;nderung am Spiel steigt die Spielversion.</li>
-    <li>Die aktuelle Regel-Fassung liegt als PDF auf dem Desktop.</li>
-    </ul>
+<ul>
+<li>Spielregeln-Version: <strong>1.0.41</strong></li>
+<li>Spiel-Version: <strong>0.1.37</strong></li>
+</ul>
+<h2>Ziel</h2>
+<p>Zwei Parteien, <strong>Nord</strong> und <strong>S&#252;d</strong>, treten gegeneinander an. Abwechselnd wird angegriffen und verteidigt. Ein spielbares Programm folgt sp&#228;ter. Diese Datei h&#228;lt die bisher festgelegten Regeln fest.</p>
+<h2>Parteien und Start</h2>
+<ul>
+<li>Zwei Parteien: Nord und S&#252;d.</li>
+<li>Wer in der ersten Runde angreift, wird zuf&#228;llig entschieden.</li>
+<li>Beide Parteien erhalten eine Meldung, welche Partei zuerst als angreifende Partei gew&#228;hlt wurde.</li>
+<li>Danach wechseln Angriff und Verteidigung.</li>
+<li>Nach dem Rundenwechsel erhalten beide Parteien eine Meldung, welche Partei jetzt angreift und welche verteidigt.</li>
+<li>&#220;ber jedem Spielfeld steht neben dem Schriftzug der Partei, ob sie Angreifer oder Verteidiger ist.</li>
+<li>Ein Spiel ist: jede Partei greift einmal an.</li>
+<li>Ein Match besteht aus einmal Angreifen und einmal Verteidigen. Das sind zwei Runden und zugleich das Minimum eines Matches.</li>
+<li>Vorerst wird lokal getestet. Sp&#228;ter soll das Spiel online &#252;ber den Browser mit Login laufen.</li>
+<li>In der ersten Testversion gelten keine Kosten f&#252;r Optionen. Alle bis hierhin definierten Optionen sind frei verf&#252;gbar.</li>
+<li>In der ersten Testversion sind von jeder Optionsart h&#246;chstens 10 St&#252;ck verf&#252;gbar.</li>
+<li>In der ersten Testversion gilt die Feldanzahl von Level 1 bis 3: je 5 Felder.</li>
+<li>Am selben Rechner sieht in der ersten Testversion jeder alles. Die Optionen werden nicht verdeckt gesetzt.</li>
+<li>In der ersten Testversion werden alle Setzzeitfristen angezeigt, aber angehalten.</li>
+<li>Die Setzzeitfristen gelten erst ab der ersten lauff&#228;higen Spielversion.</li>
+<li>Die Sonderwirkung von Forschung, Werkstatt, Krankenhaus und Milit&#228;r kommt sp&#228;ter.</li>
+</ul>
+<h2>Hauptmen&#252;</h2>
+<ul>
+<li>Die Startseite ist das Hauptmen&#252; von Nord gegen S&#252;d.</li>
+<li>Der Hintergrund stellt realistisch wirkendes Holz dar.</li>
+<li>Oben mittig steht der Schriftzug <strong>Nord vs S&#252;d</strong>.</li>
+<li>Das Hauptmen&#252; besteht aus einzelnen Fenstern bzw. Auswahlbereichen.</li>
+<li>Oben rechts liegt der Button <strong>Login</strong>. Er &#246;ffnet ein separates Fenster f&#252;r den zuk&#252;nftigen Login.</li>
+<li>Links am Rand liegt eine Navigationsleiste. Der Rahmen umfasst den ganzen linken Bereich.</li>
+<li>In der Navigationsleiste liegen die Buttons <strong>Lobby</strong>, <strong>Spielregeln</strong>, <strong>Statistiken</strong>, <strong>Platzhalter 1</strong>, <strong>Platzhalter 2</strong> und <strong>Platzhalter 3</strong>.</li>
+<li>Ganz unten in der Navigationsleiste liegt der Button <strong>Beenden</strong>. Er beendet die Anwendung Nord vs S&#252;d.</li>
+<li>Im Hauptmen&#252; gibt es kein eigenes Fenster <strong>Hauptmen&#252;</strong>. Die Fl&#228;che bleibt frei, bis ein Bereich ge&#246;ffnet wird.</li>
+<li>Jedes ge&#246;ffnete Fenster im Hauptmen&#252; l&#228;sst sich zus&#228;tzlich mit einem <strong>X</strong> oben rechts im Fenster schlie&#223;en.</li>
+<li><strong>Spielregeln</strong> &#246;ffnet eine verk&#252;rzte, vorl&#228;ufige Fassung der Spielregeln.</li>
+<li><strong>Lobby</strong> f&#252;hrt in die Lobby. Aus der Lobby f&#252;hrt ein Button zur&#252;ck ins Hauptmen&#252;.</li>
+<li><strong>Statistiken</strong> &#246;ffnet die Statistikanzeige.</li>
+</ul>
+<h3>Verk&#252;rzte Spielregeln</h3>
+<p>Nord und S&#252;d greifen abwechselnd an. Ein Match besteht aus einmal Angreifen und einmal Verteidigen, also aus zwei Runden. Die zuerst angreifende Partei wird zuf&#228;llig gew&#228;hlt. Beide Parteien erhalten dazu eine Meldung. Nach dem Rundenwechsel erhalten beide Parteien eine Meldung, welche Partei jetzt angreift und welche verteidigt. &#220;ber jedem Spielfeld steht neben dem Schriftzug der Partei, ob sie Angreifer oder Verteidiger ist. Der Host stellt vor dem Erstellen die Setzzeit und die eigene Partei ein. In der Lobby stehen die Setzzeiten <strong>Schnell</strong> = 1 Minute, <strong>Standard</strong> = 2 Minuten und <strong>Geraume Zeit</strong> = 3 Minuten 30 Sekunden. Eine eigene Zeit bleibt m&#246;glich, jedoch nicht k&#252;rzer als 30 Sekunden und nicht l&#228;nger als 5 Minuten. In der Men&#252;leiste des Spiels wird nur die vom Host eingestellte oder ausgew&#228;hlte Setzzeit angezeigt. Nur in der ersten Testversion werden dort alle Setzzeiten angezeigt. In der ersten Testversion werden alle Setzzeitfristen angezeigt, aber angehalten. Die Setzzeitfristen gelten erst ab der ersten lauff&#228;higen Spielversion. Das eigene Spielfeld liegt immer links, der Gegner immer rechts. In der Grundeinstellung stehen die eigenen Kacheln links vom Spielfeld, von oben nach unten mittig. Die Ansicht vom Gegner ist rechts ausgerichtet. Beide Spielfelder haben Koordinaten wie ein Schachbrett: Spalten A bis J, Reihen 1 bis 8. Die Kacheln werden per Drag and Drop verschoben und m&#252;ssen verbunden bleiben. Eine Option wird gew&#228;hlt, gesetzt und danach neu gew&#228;hlt. Mit Rechtsklick l&#228;sst sich eine gesetzte Option entfernen oder versetzen. Neben jeder Option stehen Angriff, Verteidigung und die verf&#252;gbare Anzahl. Auf der Kachel stehen unten links der Angriffswert in Rot und der Verteidigungswert in Gr&#252;n. Diese Werte sind doppelt so gro&#223;. Eine Angriffsoption tr&#228;gt ein kleines rotes A, eine Verteidigungsoption ein kleines gr&#252;nes V. Sind beide Attribute vorhanden, stehen beide Kennzeichen auf der Kachel. In der Testversion sind von jeder Optionsart h&#246;chstens 10 St&#252;ck verf&#252;gbar. Beide Parteien m&#252;ssen zuerst die Setzzeit starten. Erst danach d&#252;rfen beide ihre Optionen auf den verf&#252;gbaren Kacheln positionieren. Startet keine Partei die Setzzeit innerhalb von 3 Minuten, erscheint ein Fenster: die Setzzeit wurde innerhalb der Frist von beiden Parteien nicht gestartet, das Match ist beendet, es gibt keine Punkte, beide kehren in die Lobby zur&#252;ck. Startet nur eine Partei die Setzzeit, hat der Gegner 1 Minute, um ebenfalls zu starten. Tut er das nicht, erscheint das Fenster <strong>Gegner hat Setzzeit nicht gestartet, du bekommst drei Punkte.</strong> Die Partei, die gestartet hat, bekommt 3 Punkte. Die andere Partei erh&#228;lt den Hinweis, dass sie die Setzzeit innerhalb der Frist nicht gestartet hat und das Spiel verloren hat. Beide setzen ihre Optionen und k&#246;nnen fr&#252;her best&#228;tigen. Die Setzzeit kann in derselben Runde nur einmal gestartet werden. Nach der Setzzeit hat der Angreifer 1 Minute, um den Angriff zu setzen. Er w&#228;hlt zuerst die eigene Angriffsoption und danach das Gegnerfeld. Die Zuordnung zeigt, mit welcher Option welches Gegnerfeld angegriffen wird. Der Angreifer darf mit seinen gesetzten Angriffsoptionen auch nur eine Kachel des Gegners angreifen, um die Option des Gegners eher vernichten zu k&#246;nnen. Mehrere Optionen auf eine Kachel zu setzen bleibt unm&#246;glich. Eine Angriffsoption f&#228;rbt die Gegnerkachel einfarbig, zwei zweifarbig, drei dreifarbig. Bei mehr als drei Angriffsoptionen auf derselben Gegnerkachel steht die Anzahl auf der Kachel. W&#228;hrend der ganzen Angriffsetzphase leuchtet der Button <strong>Angriff</strong> gr&#252;n, weil der Angriff jederzeit ausgef&#252;hrt werden darf. Bei einer Restzeit von 10 Sekunden erscheint im Fenster <strong>Angriff setzen</strong> der Countdown mit dem Hinweis <strong>du hast noch 10 sek.</strong> Der Button <strong>Angriff</strong> steht immer links unter dem eigenen Spielfeld. Er ist halb so gro&#223; und hat die Form eines Oktagons. Die Umrandung sieht wie ein Holzhandlauf aus. Solange der Angriff nicht gestartet werden kann bzw. darf, hat der Button die Farbe Rosso Corsa. Nach dem Start des Angriffs werden alle Kacheln sichtbar. Nach weiteren 5 Sekunden zeigen die Kacheln, ob der Gegner dort angegriffen hat. Danach &#246;ffnet sich ein Ergebnisfenster mit Schaden, getroffenen Optionen und Punkten. Der Verteidiger erh&#228;lt 2 Punkte nur dann, wenn eine Option verteidigt hat und in der Runde nicht zerst&#246;rt wird. Das Ergebnis bleibt h&#246;chstens 2 Minuten sichtbar und kann quittiert werden. Haben beide quittiert, folgt ein Fenster zur n&#228;chsten Runde oder zum Beenden der Begegnung. Dieser Schritt hat ebenfalls h&#246;chstens 2 Minuten. Wenn das Match zu Ende ist, &#246;ffnet sich ein Fenster mit dem Hinweis, dass das Match beendet ist, dem Endergebnis und dem Weg zur&#252;ck zur Lobby. Die Werte der Optionen werden angepasst und bleiben sichtbar, bis die n&#228;chste Runde startet. Die erzielten Punkte stehen &#252;ber den beiden Spielfeldern nahe der Mittellinie in je einem Fenster mit Oktagonform. Danach wechseln die Seiten.</p>
+<h2>Match und Lobby</h2>
+<ul>
+<li>Aus dem Hauptmen&#252; kommt man in die Lobby. Von der Lobby kommt man zur&#252;ck ins Hauptmen&#252;.</li>
+<li>Es gibt eine Lobby. Spieler bieten sich dort f&#252;r Matches an oder erstellen ein Match und warten auf einen Gegner.</li>
+<li>Der Host bzw. der Ersteller muss beim Erstellen vorher die Zeit einstellen, die jede Partei zum Setzen der Optionen bekommt. So kann ein potenzieller Spieler entscheiden, ob er beitritt oder ein anderes Spiel sucht bzw. selbst eines erstellt.</li>
+<li>In der Lobby werden vordefinierte Setzzeiten angezeigt: <strong>Schnell</strong> = 1 Minute, <strong>Standard</strong> = 2 Minuten, <strong>Geraume Zeit</strong> = 3 Minuten 30 Sekunden.</li>
+<li>Die Option, eine eigene Zeit einzustellen, bleibt bestehen. Die eigene Zeit darf nicht k&#252;rzer als 30 Sekunden und nicht l&#228;nger als 5 Minuten sein.</li>
+<li>In der Men&#252;leiste des Spiels wird nur die vom Host eingestellte oder ausgew&#228;hlte Setzzeit angezeigt.</li>
+<li>Nur in der ersten Testversion werden in der Men&#252;leiste des Spiels alle Setzzeiten angezeigt.</li>
+<li>In der ersten Testversion werden alle Setzzeitfristen angezeigt, aber angehalten.</li>
+<li>Die Setzzeitfristen gelten erst ab der ersten lauff&#228;higen Spielversion.</li>
+<li>Der Host bzw. der Spielersteller w&#228;hlt beim Erstellen die Partei, mit der er an den Start gehen m&#246;chte: <strong>Nord</strong> oder <strong>S&#252;d</strong>. Der Gegner spielt die andere Partei.</li>
+<li>Der Gegner muss best&#228;tigen, um beizutreten. Das gilt f&#252;r alle Matcharten.</li>
+<li>Ein Match besteht mindestens aus zwei Runden: einmal Angriff und einmal Abwehr.</li>
+<li>Vorauswahl <strong>Solo Match</strong>: ein Spiel. Jede Partei greift einmal an. Danach ist das Match vorbei. Es k&#246;nnen neue Gegner gesucht oder mit demselben Gegner noch einmal gespielt werden.</li>
+<li>Vorauswahl <strong>Drei Match</strong>: drei Spiele. Jede Partei greift dreimal an. Danach ist das Match vorbei. Es k&#246;nnen neue Gegner gesucht oder mit demselben Gegner noch einmal gespielt werden.</li>
+<li>Vorauswahl <strong>F&#252;nfer Match</strong>: f&#252;nf Spiele. Jede Partei greift f&#252;nfmal an. Danach ist das Match vorbei. Es k&#246;nnen neue Gegner gesucht oder mit demselben Gegner noch einmal gespielt werden.</li>
+<li>Vorauswahl <strong>Frei einstellbar</strong>: die Anzahl der Spiele kann frei eingestellt werden. Es werden so viele Spiele gespielt, wie voreingestellt. Danach ist das Match vorbei. Es k&#246;nnen neue Gegner gesucht oder mit demselben Gegner weitergespielt werden.</li>
+</ul>
+<h2>Felder, Raster, Belegung</h2>
+<ul>
+<li>Jede Partei hat eigene Felder.</li>
+<li>Level 1 bis 3: je 5 Felder. Danach plus 1 Feld pro Level, h&#246;chstens 50 Felder.</li>
+<li>In der ersten Testversion gelten je 5 Felder.</li>
+<li>In jeder Runde darf nur die maximale Anzahl an Optionen gesetzt werden, egal was in der Reserve liegt. Die H&#246;chstzahl ergibt sich aus den verf&#252;gbaren Kacheln und der festgelegten Belegung.</li>
+<li>Die Felder liegen als Raster, das mit dem Level w&#228;chst.</li>
+<li>Die Startform der Felder wird immer von oben nach unten in einer Spalte dargestellt.</li>
+<li>In der Grundeinstellung stehen die eigenen Kacheln links vom eigenen Spielfeld und sind von oben nach unten mittig ausgerichtet.</li>
+<li>Die Ansicht vom Gegner ist rechts ausgerichtet. Die gegnerischen Kacheln stehen in der Grundeinstellung rechts vom gegnerischen Spielfeld und sind von oben nach unten mittig ausgerichtet.</li>
+<li>Die Felder sind vom Spieler frei konfigurierbar.</li>
+<li>Die verf&#252;gbaren Kacheln werden per Drag and Drop auf dem eigenen Spielfeld verschoben.</li>
+<li>Felder m&#252;ssen zusammenh&#228;ngend in der Vertikalen und in der Horizontalen sein. Verbindungen nur an den Ecken gelten nicht.</li>
+<li>Felder d&#252;rfen nicht einzeln stehen.</li>
+<li>Wird eine Kachel so abgelegt, dass sie nicht mit den anderen verbunden ist, darf sie vorerst auf dem Spielfeld liegen bleiben. Diese Kachel blinkt dunkelrot.</li>
+<li>Sind die eigenen Kacheln nicht verbunden, steht mittig unter dem eigenen Spielfeld der Hinweis <strong>Kacheln sind nicht verbunden</strong>.</li>
+<li>Sind die Kacheln des Gegners nicht verbunden, steht mittig unter dem gegnerischen Spielfeld der Hinweis <strong>Gegner hat Kacheln nicht verbunden</strong>.</li>
+<li>Die Fenster f&#252;r diese Hinweise sind halb so gro&#223; wie zuvor.</li>
+<li>Die Hinweise erscheinen nur, sobald Kacheln nicht verbunden sind, und bleiben sichtbar, bis die jeweiligen Kacheln wieder ordnungsgem&#228;&#223; verbunden sind. Eine Best&#228;tigung mit OK ist nicht n&#246;tig.</li>
+<li>Sind die verf&#252;gbaren Kacheln nach Ablauf der Setzzeit nicht miteinander verbunden, erscheint erneut ein Hinweis, dass die Kacheln zu verbinden sind. Daf&#252;r gibt es zus&#228;tzlich 10 Sekunden.</li>
+<li>Sind die Kacheln nach diesen 10 Sekunden immer noch nicht verbunden, ist das Spiel f&#252;r die Partei verloren, die ihre Kacheln nicht verbunden hat. Danach beginnt die n&#228;chste Runde.</li>
+<li>Beide Spielfelder haben ein Koordinatensystem wie ein Schachbrett. Die Spalten hei&#223;en von links nach rechts <strong>A</strong> bis <strong>J</strong>. Die Reihen hei&#223;en von oben nach unten <strong>1</strong> bis <strong>8</strong>.</li>
+<li><strong>A1</strong> ist das obere linke Feld der jeweiligen Partei. Auf dem eigenen Spielfeld liegt <strong>A</strong> links. Die Gegneransicht ist gespiegelt, deshalb liegt <strong>A</strong> des Gegners rechts.</li>
+<li>Anhand dieser Koordinaten l&#228;sst sich erkennen, auf welcher Position die verf&#252;gbaren Kacheln stehen.</li>
+<li>Das Raster wird in viereckigen Kacheln der Gr&#246;&#223;e 2 x 2 cm dargestellt.</li>
+<li>Die Kacheln haben einen hellblauen Hintergrund f&#252;r Spieler Eins und einen hellroten Hintergrund f&#252;r Spieler Zwei, jeweils mit dunkelgrauer bis schwarzer Umrandung.</li>
+<li>Die Farben der Spieler sind ausw&#228;hlbar. Wer eine Farbe zuerst anklickt, bekommt diese Farbe zugewiesen.</li>
+<li>Der Spieler sieht immer das eigene Spielfeld links, unabh&#228;ngig davon, ob er Nord oder S&#252;d gew&#228;hlt hat.</li>
+<li>Der Gegner wird immer auf der rechten Seite angezeigt.</li>
+<li>Beide Parteien sehen immer die Spielfeldkacheln des Gegners.</li>
+<li>In der ersten Testversion am selben Rechner sind auch die gesetzten Optionen sichtbar.</li>
+<li>Auf einem Feld liegt h&#246;chstens eine Option. Mehrere Optionen auf eine Kachel zu setzen bleibt unm&#246;glich.</li>
+<li>Der Angreifer darf mit seinen gesetzten Angriffsoptionen auch nur eine Kachel des Gegners angreifen, um die Option des Gegners eher vernichten zu k&#246;nnen.</li>
+<li>Mehrere Angriffsoptionen d&#252;rfen dieselbe Gegnerkachel treffen. Der Schaden dieser Angriffe wird zusammengez&#228;hlt.</li>
+<li>Zum Setzen des Angriffs w&#228;hlt der Angreifer zuerst die eigene Angriffsoption und danach das Gegnerfeld.</li>
+<li>Jede gesetzte Angriffsoption greift h&#246;chstens ein Gegnerfeld an.</li>
+<li>Die Zuordnung zeigt, mit welcher Option auf welcher eigenen Position welches Gegnerfeld angegriffen wird.</li>
+<li>Auf der eigenen Angriffskachel steht das angegriffene Gegnerfeld. Auf der Gegnerkachel stehen die angreifenden Optionen mit ihrer eigenen Position.</li>
+<li>Unter dem gegnerischen Spielfeld steht die Liste der gesetzten Angriffe.</li>
+<li>Markiert eine Angriffsoption eine Gegnerkachel, erscheint eine Farbe. Markieren zwei Angriffsoptionen dieselbe Gegnerkachel, erscheint die Kachel zweifarbig. Markieren drei Angriffsoptionen dieselbe Gegnerkachel, erscheint die Kachel dreifarbig. Werden mehr als drei Angriffsoptionen einer Gegnerkachel zugewiesen, steht statt der Farben die Anzahl der angreifenden Optionen auf der Kachel.</li>
+<li>H&#246;chstens 50 Prozent der Felder d&#252;rfen belegt werden, 50 Prozent bleiben frei. Bei ungerader Feldzahl darf das zus&#228;tzliche Feld belegt werden.</li>
+<li>Mindestens 30 Prozent aller Felder m&#252;ssen belegt sein, aufgerundet. Bei 5 Feldern also mindestens 2 Felder.</li>
+<li>Es muss immer mindestens eine Verteidigungsoption auf dem Feld stehen.</li>
+<li>Dieselbe Optionsart darf mehrfach gew&#228;hlt werden, solange Mindestverteidigung, Mindestbelegung und H&#246;chstzahl eingehalten werden.</li>
+<li>Nach dem Setzen einer Option muss dieselbe Optionsart neu gew&#228;hlt werden, wenn sie erneut gesetzt werden soll. Das ist m&#246;glich, solange von dieser Optionsart noch St&#252;cke verf&#252;gbar sind.</li>
+<li>Mit Rechtsklick auf eine gesetzte Option &#246;ffnet sich ein kleines Auswahlmen&#252;. Dort l&#228;sst sich die Option entfernen oder versetzen.</li>
+<li>Auf Level 1 bis 3 sind nur die drei Startoptionen verf&#252;gbar, und es sind auch nur drei Optionen ausw&#228;hlbar.</li>
+</ul>
+<h3>Feldanzahl nach Level</h3>
+<ul>
+<li>Level 1 bis 3: 5 Felder</li>
+<li>Ab Level 4: plus 1 Feld pro Level</li>
+<li>H&#246;chstzahl: 50 Felder</li>
+</ul>
+<h2>Reserve</h2>
+<ul>
+<li>Level 1 bis 4: die Reserve hat noch keine Funktion.</li>
+<li>Ab Level 5: Reserve verf&#252;gbar, mit 3 Reservisten best&#252;ckbar.</li>
+<li>Ab Level 10: Reserve mit 6 Reservisten best&#252;ckbar.</li>
+<li>Die Reserve fasst sp&#228;ter h&#246;chstens 10 Optionen.</li>
+<li>Zugriff auf die Reserve nur in der Vorbereitung. W&#228;hrend Angriff oder Verteidigung ist die Reserve nicht verf&#252;gbar.</li>
+</ul>
+<h2>Punkte und Erfolg</h2>
+<p>Alle Spiele ab Level 1 werden gleich bewertet. Es &#228;ndern sich nur die freigeschalteten M&#246;glichkeiten und die Spieldauer durch Strategie und Aufbau.</p>
+<ul>
+<li>Ein Spiel ist einmal Angreifen und einmal Verteidigen.</li>
+<li>Erfolg hat, wer am Ende mehr Punkte als der Gegner hat.</li>
+<li>Bei Gleichstand bekommt der Verteidiger einen Punkt mehr und gilt damit als Gewinner.</li>
+<li>Angreifer: 1 Punkt pro Treffer.</li>
+<li>Angreifer: bei Zerst&#246;rung zus&#228;tzlich 2 Punkte, zusammen also 3 Punkte.</li>
+<li>Angreifer: Angriffe ohne Treffer geben 0 Punkte.</li>
+<li>Verteidiger: 2 Punkte, nur wenn eine Option verteidigt hat und in der Runde nicht zerst&#246;rt wird.</li>
+<li>Wird die verteidigende Option zerst&#246;rt, gibt es f&#252;r diese Verteidigung keine Punkte.</li>
+<li>Bricht eine Seite ab oder best&#228;tigt sie nicht, bekommt das Gegen&#252;ber 3 Punkte. Das Spiel endet, das Gegen&#252;ber gewinnt.</li>
+</ul>
+<h2>Levelaufstieg</h2>
+<ul>
+<li>Bis Level 9: 3 erfolgreiche Spiele, dann ein Level h&#246;her.</li>
+<li>Ab Level 10: 5 erfolgreiche Spiele.</li>
+<li>Ab Level 25: 10 erfolgreiche Spiele.</li>
+<li>Ab Level 50: 20 erfolgreiche Spiele, danach bleibt diese Schwelle.</li>
+<li>Level 99 ist das normale H&#246;chstlevel.</li>
+<li>Nach 5000 gewonnenen Spielen: Level 100 Star Gamer.</li>
+<li>Ein erfolgreiches Spiel ist ein Punktesieg.</li>
+</ul>
+<h2>Optionen nach Level</h2>
+<p>In der ersten Testversion sind alle hier definierten Optionen frei verf&#252;gbar, unabh&#228;ngig vom Level. Von jeder Optionsart sind in der Testversion h&#246;chstens 10 St&#252;ck verf&#252;gbar. Die Level-Freischaltung gilt f&#252;r die sp&#228;tere Vollversion.</p>
+<h3>Level 1 bis 3, immer verf&#252;gbar</h3>
+<ul>
+<li>Bogensch&#252;tze1, Angreifer</li>
+<li>Steinzwille1, Angreifer</li>
+<li>Kleines Holzschild1, Verteidiger</li>
+</ul>
+<h3>Ab Level 4</h3>
+<ul>
+<li>Armbrustsch&#252;tze1, Angreifer</li>
+<li>Gro&#223;es Holzschild1, Verteidiger</li>
+</ul>
+<h3>Ab Level 6</h3>
+<ul>
+<li>Steinschleuder1, Angreifer</li>
+<li>Steinmauer1, Verteidiger</li>
+</ul>
+<h3>Ab Level 7</h3>
+<ul>
+<li>Geb&#228;ude Forschung1</li>
+</ul>
+<h3>Ab Level 8</h3>
+<ul>
+<li>Werkstatt1</li>
+<li>Krankenhaus1</li>
+</ul>
+<h3>Ab Level 10</h3>
+<ul>
+<li>Einfaches Schwarzpulver-Gewehr1, Angreifer</li>
+<li>Pistole1, Angreifer</li>
+<li>Kanone1, Angreifer</li>
+<li>Bastion1, Verteidiger</li>
+<li>Erdwall1, Verteidiger</li>
+<li>R&#252;stung1, Verteidiger</li>
+</ul>
+<h3>Ab Level 13</h3>
+<ul>
+<li>Forschung2, Verbesserung von Forschung1</li>
+<li>Geb&#228;ude Milit&#228;r1</li>
+</ul>
+<h3>Ab Level 14</h3>
+<ul>
+<li>Soldat, Angriff +3, Verteidigung +2</li>
+<li>Bastion2, Verteidiger</li>
+<li>Erdwall2, Verteidiger</li>
+<li>R&#252;stung2, Verteidiger</li>
+</ul>
+<h3>Ab Level 15</h3>
+<ul>
+<li>Gewehr2, Angreifer</li>
+<li>Pistole2, Angreifer</li>
+<li>Kanone2, Angreifer</li>
+</ul>
+<h2>Werte der Optionen</h2>
+<ul>
+<li>Angriffsoptionen mit 1: Angriff +1, Verteidigung +2.</li>
+<li>Reine Verteidigungsoptionen mit 1: Angriff +0, Verteidigung +2.</li>
+<li>Eine Verteidigungsoption1 kann ein direkt anliegendes Nachbarfeld im Raster mit +1 Verteidigung unterst&#252;tzen. Dann hat sie auf dem eigenen Feld +1 Verteidigung weniger. Die Verteidigungspunkte werden also geteilt.</li>
+<li>Anliegend im Raster: oben, unten, links, rechts, sofern dort ein eigenes Feld liegt.</li>
+<li>Angriffs- und Verteidigungsoptionen mit 2 werden doppelt aufgewertet. Angriff2: Angriff +2, Verteidigung +4. Verteidigung2: Angriff +0, Verteidigung +4, Unterst&#252;tzung eines Nachbarfelds +2 bei eigener Verteidigung +2.</li>
+<li>Soldat: Angriff +3, Verteidigung +2.</li>
+<li>Geb&#228;ude belegen ein Feld. Forschung schaltet Verbesserungen frei. Werkstatt repariert oder baut. Krankenhaus beschleunigt Regeneration. Milit&#228;r st&#228;rkt Soldaten.</li>
+<li>In der ersten Testversion haben Forschung, Werkstatt, Krankenhaus und Milit&#228;r noch keine Sonderwirkung. Sie z&#228;hlen mit ihrer Verteidigung.</li>
+<li>Geb&#228;ude mit Angriffsoption werden hinter dem Wert mit <strong>A</strong> gekennzeichnet, zum Beispiel Gesch&#252;tzturm1A.</li>
+<li>Geb&#228;ude zur reinen Verteidigung werden hinter dem Wert mit <strong>V</strong> gekennzeichnet, zum Beispiel Steinmauer1V.</li>
+<li>Geb&#228;ude mit Wert 1 und Kennung A: Angriff +3, Verteidigung +2.</li>
+<li>Geb&#228;ude mit Wert 1 und Kennung V: Angriff +0, Verteidigung +4.</li>
+<li>Geb&#228;ude ohne Kennung A oder V erhalten automatisch immer Verteidigung +5. Dazu geh&#246;ren Forschung1, Werkstatt1, Krankenhaus1 und Milit&#228;r1.</li>
+<li>Geb&#228;ude werden nur in Einerschritten aufgewertet, also immer nur um den Faktor 1.</li>
+<li>Eine Aufwertung ist nur einmal pro Level m&#246;glich, falls sie verf&#252;gbar ist.</li>
+<li>Bei einer Aufwertung von Geb&#228;uden mit A oder V steigen Angriff und Verteidigung jeweils nur um 1.</li>
+<li>Geb&#228;ude mit A oder V, die nur Angriff oder nur Verteidigung haben, werden nur in diesem Bereich um 1 erh&#246;ht.</li>
+<li>Geb&#228;ude ohne A und V bekommen bei jeder Aufwertung immer +2 Verteidigung dazu.</li>
+<li>Beispiel: Forschung1 mit Verteidigung +5 wird zu Forschung2 mit Verteidigung +7.</li>
+</ul>
+<h2>Rundenablauf</h2>
+<ol>
+<li>Der Host stellt beim Erstellen die Setzzeit und die eigene Partei ein. In der Lobby stehen die Setzzeiten <strong>Schnell</strong> = 1 Minute, <strong>Standard</strong> = 2 Minuten und <strong>Geraume Zeit</strong> = 3 Minuten 30 Sekunden. Eine eigene Zeit bleibt m&#246;glich, jedoch nicht k&#252;rzer als 30 Sekunden und nicht l&#228;nger als 5 Minuten. Dieselbe Zeit gilt f&#252;r beide Seiten. Die Partei ist <strong>Nord</strong> oder <strong>S&#252;d</strong>. In der Men&#252;leiste des Spiels wird nur die vom Host eingestellte oder ausgew&#228;hlte Setzzeit angezeigt. Nur in der ersten Testversion werden dort alle Setzzeiten angezeigt.</li>
+<li>In einem Match setzen beide Parteien einmal Optionen f&#252;r den Angriff und f&#252;r einen m&#246;glichen Gegenschlag.</li>
+<li>Beide Parteien m&#252;ssen die Setzzeit starten. Erst wenn beide die Setzzeit gestartet haben, d&#252;rfen beide ihre Optionen auf den verf&#252;gbaren Kacheln positionieren.</li>
+<li>Startet keine der beiden Parteien die Setzzeit innerhalb von 3 Minuten, erscheint ein Fenster mit dem Hinweis, dass die Setzzeit innerhalb der Frist von beiden Parteien nicht gestartet worden ist. Das Match ist beendet. Es gibt keine Punkte. Beide Parteien werden zur&#252;ck in die Lobby verwiesen.</li>
+<li>Startet nur eine Partei die Setzzeit, hat der Gegner 1 Minute, um ebenfalls seine Setzzeit zu starten. Startet er nicht, erscheint nach 1 Minute das Fenster <strong>Gegner hat Setzzeit nicht gestartet, du bekommst drei Punkte.</strong> Die Partei, die die Setzzeit gestartet hat, bekommt 3 Punkte. Der Gegner, der die Setzzeit nicht gestartet hat, bekommt keine Punkte und den Hinweis, dass er die Setzzeit innerhalb der Frist nicht gestartet hat und das Spiel verloren hat.</li>
+<li>In der vorgegebenen Zeit verschieben Angreifer und Verteidiger ihre Kacheln per Drag and Drop und setzen ihre Optionen auf die eigenen Felder. Eine Option wird nach dem Setzen neu gew&#228;hlt. Mit Rechtsklick l&#228;sst sich eine gesetzte Option entfernen oder versetzen. Es darf nur die maximale Anzahl gesetzt werden. Unverbundene Kacheln blinken dunkelrot.</li>
+<li>In der ersten Testversion am selben Rechner sehen beide Seiten das Setzen der Optionen.</li>
+<li>Beide Parteien haben einen Best&#228;tigungsbutton. Wer fr&#252;her fertig ist, best&#228;tigt das Setzen und muss nicht bis zum Ablauf der eingestellten Zeit warten. Best&#228;tigen ist nur m&#246;glich, wenn die eigenen Kacheln verbunden sind.</li>
+<li>Die Setzzeit kann in derselben Runde von jeder Partei nur einmal gestartet werden.</li>
+<li>In der ersten Testversion werden alle Setzzeitfristen angezeigt, aber angehalten. Dazu geh&#246;ren die Frist zum Starten der Setzzeit, die Frist f&#252;r den Gegnerstart, die Setzzeit selbst und die Zusatzzeit zum Verbinden der Kacheln. Diese Fristen gelten erst ab der ersten lauff&#228;higen Spielversion.</li>
+<li>L&#228;uft die Setzzeit ab und sind die Kacheln einer Partei nicht verbunden, erscheint der Hinweis, dass die Kacheln zu verbinden sind. Diese Partei erh&#228;lt zus&#228;tzlich 10 Sekunden. Bleiben die Kacheln danach unverbunden, verliert diese Partei das Spiel, und die n&#228;chste Runde beginnt.</li>
+<li>Nach der Setzzeit hat der Angreifer 1 Minute, um den Angriff zu setzen. Er w&#228;hlt zuerst die eigene Angriffsoption und danach das Gegnerfeld. Jede gesetzte Angriffsoption greift h&#246;chstens ein Gegnerfeld an. Die Zuordnung zeigt, mit welcher Option auf welcher eigenen Position welches Gegnerfeld angegriffen wird. Der Angreifer darf <strong>Angriff</strong> jederzeit in dieser Minute dr&#252;cken. Mehrere Angriffsoptionen d&#252;rfen dieselbe Gegnerkachel treffen, auch nur eine einzige Gegnerkachel. So kann der Angreifer die Option des Gegners eher vernichten. Mehrere Optionen auf eine eigene Kachel zu setzen bleibt unm&#246;glich. Eine zugewiesene Angriffsoption f&#228;rbt die Gegnerkachel einfarbig, zwei zweifarbig, drei dreifarbig. Bei mehr als drei Angriffsoptionen auf derselben Gegnerkachel steht die Anzahl auf der Kachel. In der ersten Testversion sind je 5 Felder verf&#252;gbar.</li>
+<li>Der Button <strong>Angriff</strong> steht immer links unter dem eigenen Spielfeld. Er ist halb so gro&#223; und hat die Form eines Oktagons. Die Umrandung sieht wie ein Holzhandlauf aus. Solange der Angriff nicht gestartet werden kann bzw. darf, hat der Button die Farbe Rosso Corsa. W&#228;hrend der ganzen Angriffsetzphase leuchtet er gr&#252;n, weil der Angriff jederzeit ausgef&#252;hrt werden darf und kann.</li>
+<li>Unter dem Button steht das Fenster <strong>Angriff setzen</strong>. Bei einer Restzeit von 10 Sekunden wird dort der Countdown eingeblendet mit dem Hinweis <strong>du hast noch 10 sek.</strong></li>
+<li>Sobald <strong>Angriff</strong> gedr&#252;ckt wurde, kann der Verteidiger nichts mehr ver&#228;ndern und muss den Angriff abwarten.</li>
+<li>Dr&#252;ckt der Angreifer <strong>Angriff</strong> nicht innerhalb der 1 Minute, startet der Angriff automatisch.</li>
+<li>Nach dem Start des Angriffs werden alle Kacheln sichtbar gemacht.</li>
+<li>Nach weiteren 5 Sekunden wird auf den Kacheln angezeigt, ob der Gegner dort angegriffen hat. Alle markierten Felder werden mit einem Schwertsymbol gekennzeichnet. Leeres Feld: kein Schaden. Belegtes Feld: Treffer auf die dortige Option.</li>
+<li>Wurde ein Feld mit Option getroffen, markiert ein kleiner gr&#252;ner Haken das Feld und zeigt Schaden oder Zerst&#246;rung bis zum Start der n&#228;chsten Runde.</li>
+<li>Wurde nichts getroffen, wird das Feld bis zum Start der n&#228;chsten Runde mit einem kleinen roten X gekennzeichnet.</li>
+<li>Die Werte der getroffenen Optionen werden angepasst und bleiben f&#252;r alles sichtbar, bis die n&#228;chste Runde gestartet wird.</li>
+<li>Die erzielten Punkte stehen &#252;ber den beiden Spielfeldern nahe der Mittellinie. Jede Seite hat daf&#252;r ein eigenes Fenster mit Oktagonform.</li>
+<li>Nach dem Angriff &#246;ffnet sich ein Fenster. Darin steht, wer wie viel Schaden angerichtet hat, welche Optionen getroffen wurden und welche Punkte wer wof&#252;r bekommt.</li>
+<li>Das Ergebnis bleibt h&#246;chstens 2 Minuten sichtbar und kann mit einem Button quittiert werden.</li>
+<li>Haben beide Parteien das Ergebnis quittiert, &#246;ffnet sich ein Fenster mit einem Button zur n&#228;chsten Runde bzw. zum Beenden der Begegnung.</li>
+<li>Dieser Button muss ebenfalls innerhalb von h&#246;chstens 2 Minuten gedr&#252;ckt werden. Wird er nicht gedr&#252;ckt, beginnt automatisch die n&#228;chste Runde oder die Begegnung wird beendet.</li>
+<li>Nach dem Angriff einer Partei wechseln die Seiten. Der bisherige Angreifer verteidigt, der bisherige Verteidiger greift an. Beide Parteien erhalten eine Meldung, welche Partei jetzt angreift und welche verteidigt.</li>
+<li>Ein Match ist nach zwei Runden vorbei: einmal angreifen und einmal verteidigen. Beim Solo Match ist das ein Angriff und eine Verteidigung.</li>
+<li>Wenn das Match zu Ende ist, &#246;ffnet sich ein Fenster. Darin steht, dass das Match beendet ist, das Endergebnis und ein Hinweis zur&#252;ck zur Lobby.</li>
+</ol>
+<h2>Layout</h2>
+<ul>
+<li>Das Spielfeld wird durch eine klar sichtbare Linie in der Mitte getrennt.</li>
+<li>Links liegt immer das eigene Spielfeld, rechts immer das Spielfeld des Gegners.</li>
+<li>&#220;ber jedem Spielfeld steht neben dem Schriftzug <strong>Nord</strong> und neben dem Schriftzug <strong>S&#252;d</strong>, ob die Partei Angreifer oder Verteidiger ist.</li>
+<li>In der Grundeinstellung stehen die eigenen Kacheln links vom eigenen Spielfeld, von oben nach unten mittig.</li>
+<li>Die Ansicht vom Gegner ist rechts ausgerichtet. Die gegnerischen Kacheln stehen in der Grundeinstellung rechts vom gegnerischen Spielfeld, von oben nach unten mittig.</li>
+<li>Links oder rechts entsteht eine Men&#252;leiste mit Platz f&#252;r die verf&#252;gbaren Optionen. Die Leiste schlie&#223;t mit dem Bildschirmrand ab, damit das Layout den ganzen Bildschirm nutzt.</li>
+<li>Oben in der Men&#252;leiste des Spiels liegen die Buttons <strong>Lobby</strong> und <strong>Abbruch</strong>. <strong>Lobby</strong> f&#252;hrt zur&#252;ck in die Lobby. <strong>Abbruch</strong> f&#252;hrt zur&#252;ck ins Hauptmen&#252;.</li>
+<li>Neben jeder w&#228;hlbaren Option stehen der Angriffswert, daneben der Verteidigungswert und die Anzahl der noch verf&#252;gbaren St&#252;cke dieser Optionsart. Der Angriffswert steht immer zuerst.</li>
+<li>In der Men&#252;leiste des Spiels wird nur die vom Host eingestellte oder ausgew&#228;hlte Setzzeit angezeigt.</li>
+<li>Nur in der ersten Testversion werden in der Men&#252;leiste des Spiels alle Setzzeiten angezeigt.</li>
+<li>Eine Angriffsoption ist auf der Kachel mit einem kleinen roten <strong>A</strong> gekennzeichnet.</li>
+<li>Eine Verteidigungsoption ist auf der Kachel mit einem kleinen gr&#252;nen <strong>V</strong> gekennzeichnet.</li>
+<li>Sind Angriff und Verteidigung beide vorhanden, tr&#228;gt die Kachel das kleine rote <strong>A</strong> und das kleine gr&#252;ne <strong>V</strong>.</li>
+<li>Unten links auf der Kachel stehen die Werte der Option: der Angriffswert in Rot, daneben der Verteidigungswert in Gr&#252;n.</li>
+<li>Die Anzeigen der Werte in den Kacheln sind doppelt so gro&#223;.</li>
+<li>Der Button <strong>Angriff</strong> steht immer links unterhalb des eigenen Spielfeldes.</li>
+<li>Der Button <strong>Angriff</strong> ist halb so gro&#223; und hat die Form eines Oktagons.</li>
+<li>Die Umrandung des Buttons <strong>Angriff</strong> sieht wie ein Holzhandlauf aus.</li>
+<li>Solange der Angriff nicht gestartet werden kann bzw. darf, hat der Button <strong>Angriff</strong> die Farbe Rosso Corsa.</li>
+<li>W&#228;hrend der ganzen Angriffsetzphase leuchtet der Button <strong>Angriff</strong> gr&#252;n.</li>
+<li>Unter dem Button <strong>Angriff</strong> steht ein eigenes Fenster mit der Beschriftung <strong>Angriff setzen</strong>.</li>
+<li>Unter dem gegnerischen Spielfeld steht die Liste der gesetzten Angriffe mit Option, eigener Position und Gegnerfeld.</li>
+<li>Bei einer Restzeit von 10 Sekunden erscheint in diesem Fenster der Countdown mit dem Hinweis <strong>du hast noch 10 sek.</strong></li>
+<li>Nach dem Angriff &#246;ffnet sich ein Ergebnisfenster. Nach dem Quittieren beider Parteien &#246;ffnet sich ein Fenster zur n&#228;chsten Runde bzw. zum Beenden der Begegnung.</li>
+<li>Nach dem Start des Angriffs werden alle Kacheln sichtbar gemacht.</li>
+<li>Nach weiteren 5 Sekunden zeigen die Kacheln, ob der Gegner dort angegriffen hat.</li>
+<li>Die angepassten Werte der Optionen bleiben sichtbar, bis die n&#228;chste Runde gestartet wird.</li>
+<li>&#220;ber den beiden Spielfeldern nahe der Mittellinie steht je ein Fenster mit Oktagonform f&#252;r die erzielten Punkte.</li>
+<li>Beide Spielfelder haben Koordinaten wie ein Schachbrett: Spalten <strong>A</strong> bis <strong>J</strong>, Reihen <strong>1</strong> bis <strong>8</strong>.</li>
+<li>Das Raster des Spielfelds ist wei&#223; mit kleinen d&#252;nnen schwarzen Linien und in Vierecke von 2 x 2 cm unterteilt. Die verf&#252;gbaren Spielfeldkacheln werden daran ausgerichtet.</li>
+<li>Die Spielfeldkacheln selbst bleiben 2 x 2 cm gro&#223;, mit der gew&#228;hlten Spielerfarbe und dunkelgrauer bis schwarzer Umrandung.</li>
+<li>Unter dem eigenen Spielfeld erscheint mittig der Hinweis <strong>Kacheln sind nicht verbunden</strong>, solange die eigenen Kacheln nicht verbunden sind.</li>
+<li>Unter dem gegnerischen Spielfeld erscheint mittig der Hinweis <strong>Gegner hat Kacheln nicht verbunden</strong>, solange die gegnerischen Kacheln nicht verbunden sind.</li>
+<li>Die Fenster f&#252;r diese Hinweise sind halb so gro&#223;.</li>
+<li>Im Spielermen&#252; gibt es eine Anzeige und Tauschoption f&#252;r Punkte und Kredits sowie eine Statistikanzeige.</li>
+</ul>
+<h2>Kredits und Statistik</h2>
+<ul>
+<li>Punkte k&#246;nnen in Kredits getauscht werden. 1 Punkt entspricht 100 Kredits.</li>
+<li>Im Spielermen&#252; gibt es eine Anzeige der Punkte und Kredits sowie eine Tauschoption.</li>
+<li>Im Spielermen&#252; gibt es eine Statistikanzeige.</li>
+<li>Die Statistik zeigt die insgesamt gesammelten bzw. verdienten Punkte, Absch&#252;sse, Zerst&#246;rungen auf der Gegnerseite, Verluste auf der eigenen Seite sowie gewonnene und verlorene Spiele.</li>
+<li>Mit Kredits sollen sp&#228;ter Optionen gekauft, verbessert, erneuert und repariert werden.</li>
+<li>In der ersten Testversion gelten keine Kosten f&#252;r Optionen.</li>
+<li>In der ersten Testversion sind von jeder Optionsart h&#246;chstens 10 St&#252;ck verf&#252;gbar.</li>
+</ul>
+<h2>Haltbarkeit, Schaden, Regeneration</h2>
+<ul>
+<li>Die Verteidigung einer Option ist zugleich ihre Haltbarkeit. Eine Standard- bzw. Verteidigungsoption1 startet mit Haltbarkeit 2.</li>
+<li>Angriff +1 verursacht Schaden 1. Beispiel: Verteidigung +2 minus Schaden 1 ergibt Haltbarkeit 1. Ein weiterer Treffer mit Schaden 1 ergibt 0, die Option ist zerst&#246;rt.</li>
+<li>Besch&#228;digte Angriffsoptionen greifen immer nur mit der H&#228;lfte ihres Angriffswerts an. Angriff +1 wird dann zu Schaden 0,5. Angriff +2 wird dann zu Schaden 1.</li>
+<li>Wird eine unbesch&#228;digte Option mit Haltbarkeit 2 von Schaden 0,5 getroffen, sinkt die Haltbarkeit auf 1,5. Sie gilt als besch&#228;digt und greift danach selbst nur noch mit halbem Angriff an.</li>
+<li>Eine Option ist zerst&#246;rt bei Haltbarkeit 0.</li>
+<li>Beispiele: 2 minus 1 ergibt 1. 2 minus 0,5 ergibt 1,5. 1,5 minus 0,5 ergibt 1. 1 minus 1 ergibt 0. 0,5 minus 0,5 ergibt 0.</li>
+<li>Besch&#228;digt ist jede Option unter ihrer vollen Haltbarkeit. Sie darf weiter angreifen und verteidigen, ist aber schw&#228;cher.</li>
+<li>Der Spieler darf eine besch&#228;digte Option weiter nutzen oder sie eine Runde aussetzen lassen.</li>
+<li>Regeneration heilt 0,5 Haltbarkeit pro Aussetz-Runde, kostenlos &#252;ber Rundenzeit. Aus 1,5 wird 2. Aus 1 wird 1,5.</li>
+<li>Zerst&#246;rte Optionen bleiben zerst&#246;rt.</li>
+<li>Sp&#228;ter: st&#228;rkere Optionen, mehr Haltbarkeit, l&#228;ngere Regeneration im Verh&#228;ltnis, sowie Sofort-Reparatur gegen Kredits.</li>
+</ul>
+<h2>Spielende</h2>
+<ul>
+<li>Das Match endet nach zwei Runden: einmal Angriff und einmal Abwehr.</li>
+<li>Wenn das Match zu Ende ist, &#246;ffnet sich ein Fenster mit dem Hinweis, dass das Match beendet ist, dem Endergebnis und dem Weg zur&#252;ck zur Lobby.</li>
+<li>Der Verteidiger hat keine Optionen mehr.</li>
+<li>Eine Seite gibt auf, bricht ab, beendet das Spiel oder loggt sich aus. Das Gegen&#252;ber bekommt 3 Punkte und gewinnt.</li>
+<li>Startet keine Partei die Setzzeit innerhalb von 3 Minuten, endet das Match ohne Punkte. Beide Parteien kehren in die Lobby zur&#252;ck.</li>
+<li>Startet nur eine Partei die Setzzeit und der Gegner startet innerhalb von 1 Minute nicht, bekommt die startende Partei 3 Punkte. Der Gegner hat das Spiel verloren.</li>
+<li>Wird das Ergebnisfenster oder das Fenster zur n&#228;chsten Runde nach 2 Minuten nicht bedient, l&#228;uft der Ablauf automatisch weiter.</li>
+<li>Sind die Kacheln einer Partei nach der Setzzeit und der zus&#228;tzlichen Verbindungszeit von 10 Sekunden nicht verbunden, verliert diese Partei das Spiel. Danach beginnt die n&#228;chste Runde.</li>
+</ul>
+<h2>Noch offen</h2>
+<ul>
+<li>Genaue Nutzenwerte der Geb&#228;ude, etwa wie stark Krankenhaus die Regeneration beschleunigt. Die Sonderwirkung kommt nach der ersten Testversion.</li>
+<li>Ab welchem Level Gesch&#252;tzturm1A und Steinmauer1V freigeschaltet werden.</li>
+<li>Welche Farben au&#223;er Hellblau und Hellrot zur Auswahl stehen.</li>
+<li>Genaue Kreditpreise f&#252;r Kauf, Verbesserung, Erneuerung und Reparatur.</li>
+</ul>
+<h2>Desktop-Symbol</h2>
+<p>Zum sp&#228;teren Spielstart liegt auf dem Windows-Desktop das Symbol <strong>Nord gegen S&#252;d</strong> mit <strong>N &amp; S</strong>. Ein Klick &#246;ffnet vorerst den Projektordner. Das Spiel selbst ist noch nicht startbar.</p>
+<h2>Versionen</h2>
+<ul>
+<li>Die Spielregeln haben eine eigene Versionsnummer, aktuell <strong>1.0.41</strong>.</li>
+<li>Das Spiel hat eine eigene Versionsnummer, aktuell <strong>0.1.37</strong>.</li>
+<li>Bei jeder &#196;nderung an den Spielregeln steigt die Regelversion.</li>
+<li>Bei jeder &#196;nderung am Spiel steigt die Spielversion.</li>
+<li>Die aktuelle Regel-Fassung liegt als PDF auf dem Desktop.</li>
+</ul>
   </main>
 </body>
 </html>
