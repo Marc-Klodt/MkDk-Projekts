@@ -1054,15 +1054,23 @@
       updateSideWarning(rightSide, "warning-right");
     }
 
+    function setTimeDeadlinesPaused() {
+      return TEST_VERSION && (state.phase === "idle" || state.phase === "waitOpponent" || state.phase === "placing" || state.phase === "extra");
+    }
+
+    function pausedNote() {
+      return setTimeDeadlinesPaused() ? " Im Test angehalten." : "";
+    }
+
     function updateClock() {
       const clock = document.getElementById("clock");
       if (state.phase === "idle") {
-        clock.textContent = "Setzzeit noch nicht gestartet. Frist: " + state.remaining + " s.";
+        clock.textContent = "Setzzeit noch nicht gestartet. Frist: " + state.remaining + " s." + pausedNote();
         return;
       }
       if (state.phase === "waitOpponent") {
         const waiting = state.started.Nord ? "Süd" : "Nord";
-        clock.textContent = waiting + " hat noch " + state.remaining + " s, um die Setzzeit zu starten.";
+        clock.textContent = waiting + " hat noch " + state.remaining + " s, um die Setzzeit zu starten." + pausedNote();
         return;
       }
       if (state.phase === "startFail" || state.phase === "startMiss") {
@@ -1090,7 +1098,7 @@
         return;
       }
       const label = state.extra ? "Zusatzzeit" : "Setzzeit";
-      clock.textContent = label + ": " + state.remaining + " s. Runde " + state.round + ".";
+      clock.textContent = label + ": " + state.remaining + " s. Runde " + state.round + "." + pausedNote();
     }
 
     function renderGrid(side, gridId, mirror) {
@@ -1450,6 +1458,10 @@
 
     function startTimer() {
       stopTimer();
+      if (setTimeDeadlinesPaused()) {
+        updateClock();
+        return;
+      }
       timerId = setInterval(() => {
         state.remaining -= 1;
         if (state.remaining <= 0) {
@@ -1539,6 +1551,10 @@
       sessionStorage.setItem("ngs-host-time", String(seconds));
       if (!TEST_VERSION) {
         document.getElementById("host-time").textContent = formatSetTime(seconds);
+      }
+      if (TEST_VERSION && state.phase === "placing") {
+        state.remaining = seconds;
+        updateClock();
       }
       return seconds;
     }
@@ -1858,6 +1874,9 @@
     }
 
     function onTimeUp() {
+      if (setTimeDeadlinesPaused()) {
+        return;
+      }
       if (state.phase === "idle") {
         failBothStarts();
         return;
